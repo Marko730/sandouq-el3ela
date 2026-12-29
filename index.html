@@ -119,10 +119,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      transition: transform 0.28s ease;
       background: linear-gradient(135deg, rgba(15,15,35,0.95), rgba(26,26,53,0.95));
       backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--glass-border);
-      padding: 16px 24px;
+      padding: 16px 24px 16px 70px;
     }
 
     .header-inner {
@@ -166,6 +167,25 @@
     .logo-text p {
       font-size: 11px;
       color: var(--text-muted);
+    }
+    body.hdr-hidden .header-inner { display: none; }
+    .ver-chip {
+      position: fixed;
+      top: 6px;
+      right: 8px;
+      z-index: 160;
+      transition: opacity 0.25s ease, transform 0.28s ease;
+      display: inline-block;
+      margin: 0;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: rgba(102,126,234,0.16);
+      border: 1px solid rgba(102,126,234,0.35);
+      border-radius: 7px;
+      padding: 1px 6px;
+      direction: ltr;
     }
 
     .header-actions {
@@ -311,21 +331,35 @@
     .vf-copy-btn:hover { background: rgba(255,255,255,0.3); }
 
     /* ===== MONTH SELECTOR ===== */
+    .update-banner {
+      background: rgba(255,154,0,0.14);
+      border: 1px solid rgba(255,154,0,0.45);
+      color: #ffc46b;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+    }
     .month-nav {
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
       background: var(--bg-card);
       border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      padding: 12px 20px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
       animation: fadeUp 0.5s ease 0.1s backwards;
     }
 
     .month-btn {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
       border-radius: 10px;
       border: 1px solid var(--glass-border);
       background: var(--glass);
@@ -345,7 +379,8 @@
     }
 
     .month-select {
-      flex: 1;
+      flex: 0 0 auto;
+      min-width: 160px;
       text-align: center;
       background: transparent;
       border: none;
@@ -617,6 +652,7 @@
     }
 
     .member-avatar {
+      overflow: hidden;
       width: 48px;
       height: 48px;
       border-radius: 14px;
@@ -902,7 +938,34 @@
       padding: 24px;
     }
 
-    .form-group { margin-bottom: 18px; }
+    .form-group { margin-bottom: 14px; }
+    .hint-line { font-size: 10.5px; color: var(--text-muted); margin-top: 5px; line-height: 1.5; }
+    .set-sec {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      margin-bottom: 9px;
+      overflow: hidden;
+    }
+    .set-sec-head {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 12px 14px;
+      background: transparent; border: 0;
+      color: var(--text-bright);
+      font-family: Cairo, sans-serif;
+      font-size: 13px; font-weight: 800;
+      cursor: pointer; text-align: right;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .set-sec-head .sec-ico { font-size: 15px; }
+    .set-sec-head .chev {
+      margin-inline-start: auto;
+      font-size: 11px; color: var(--text-muted);
+      transition: transform 0.25s;
+    }
+    .set-sec.open .set-sec-head .chev { transform: rotate(180deg); }
+    .set-sec-body { display: none; padding: 2px 14px 14px; }
+    .set-sec.open .set-sec-body { display: block; }
 
     .form-label {
       font-size: 13px;
@@ -983,6 +1046,8 @@
       padding: 32px;
       width: 100%;
       max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
       animation: fadeUp 0.3s ease;
       position: relative;
     }
@@ -1033,13 +1098,16 @@
     /* ===== TOAST ===== */
     .toast {
       position: fixed;
-      bottom: 30px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 300;
-      padding: 12px 28px;
-      border-radius: 14px;
-      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      max-width: 78%;
+      text-align: center;
+      line-height: 1.4;
       font-weight: 700;
       box-shadow: 0 8px 30px rgba(0,0,0,0.3);
       animation: fadeUp 0.3s ease;
@@ -1078,7 +1146,7 @@
     }
 
     @media (max-width: 768px) {
-      .header { padding: 10px 14px; }
+      .header { padding: 10px 14px 10px 64px; }
       .header-inner { flex-wrap: wrap; gap: 10px; justify-content: space-between; }
       .header-actions { gap: 6px; justify-content: flex-end; }
       .btn-icon { width: 34px; height: 34px; font-size: 15px; border-radius: 9px; }
@@ -1131,40 +1199,178 @@
     .unified-card {
       background: var(--bg-card);
       border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
       animation: fadeUp 0.5s ease 0.12s backwards;
     }
     .unified-content {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .unified-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 16px;
       flex-shrink: 0;
       box-shadow: 0 4px 15px rgba(102,126,234,0.3);
     }
-    .unified-info { flex: 1; min-width: 180px; }
-    .unified-info h4 { font-size: 15px; font-weight: 800; color: var(--text-bright); margin-bottom: 2px; }
-    .unified-info p { font-size: 11px; color: var(--text-muted); }
+    .unified-info { flex: 1; min-width: 140px; }
+    .unified-info h4 { font-size: 12.5px; font-weight: 800; color: var(--text-bright); margin-bottom: 1px; }
+    .unified-info p { font-size: 10px; color: var(--text-muted); line-height: 1.35; }
     .unified-controls {
       display: flex;
-      align-items: center;
-      gap: 10px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 6px;
       flex-wrap: wrap;
+      width: 100%;
     }
-    .unified-quick-btns { display: flex; gap: 6px; }
+    .unified-controls > div { justify-content: center; }
+    .unified-quick-btns {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; width: 100%;
+    }
+    .unified-quick-btn { padding: 5px 2px; font-size: 11px; text-align: center; white-space: nowrap; }
+    .header-tools {
+      max-width: 1100px;
+      margin: 10px 0 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 78px;
+    }
+    .header-tools > .btn-icon {
+      flex: 0 0 auto;
+      width: 34px; height: 34px;
+      font-size: 15px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .header-tools .vf-compact {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      margin: 0;
+      display: flex; flex-direction: column;
+      align-items: center; gap: 5px;
+      padding: 6px 10px;
+      width: 240px;
+      max-width: calc(100% - 130px);
+    }
+    .header-tools .vf-compact .vf-mini-btn { width: 100%; padding: 10px 20px; font-size: 13px; }
+    .header-tools .vf-mini-num {
+      display: block; text-align: center; min-width: 0;
+      white-space: normal; overflow: visible; text-overflow: clip;
+      font-size: 11px; letter-spacing: 0.5px; line-height: 1.2;
+      cursor: pointer;
+    }
+    .vf-compact {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(230,0,0,0.12);
+      border: 1px solid rgba(230,0,0,0.42);
+      border-radius: 14px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+    .vf-mini-btn {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 7px 9px; font-size: 11.5px;
+      background: linear-gradient(135deg, #e60000, #ff3838);
+      color: #fff; border: 0; border-radius: 10px;
+      padding: 8px 12px; font-size: 12.5px; font-weight: 800;
+      font-family: Cairo, sans-serif; cursor: pointer;
+      box-shadow: 0 3px 12px rgba(230,0,0,0.35);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .vf-mini-btn:active { transform: scale(0.96); }
+    .vf-mini-num {
+      flex: 1 1 auto; min-width: 0;
+      text-align: center; direction: ltr;
+      font-size: 11.5px; font-weight: 800; color: #ffb3b3;
+      letter-spacing: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .vf-mini-copy {
+      flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      color: #fff; font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .vf-mini-copy:active { transform: scale(0.94); }
+
+    .modal-box.photo-modal { max-width: 330px; padding: 18px 16px; }
+    .modal-box.photo-modal .modal-title { font-size: 15px; margin-bottom: 10px; }
+    .modal-box.photo-modal .modal-btns button { padding: 10px 12px; font-size: 13px; }
+
+    .fab-share {
+      position: fixed; top: 64px; left: 12px; z-index: 150;
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      background: var(--bg-card-2);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fab-share svg { width: 21px; height: 21px; }
+    .fab-share:active { transform: scale(0.93); }
+    .fab-export {
+      position: fixed; top: 168px; left: 12px; z-index: 150;
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; line-height: 1; cursor: pointer;
+      background: var(--bg-card-2);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fab-export:active { transform: scale(0.93); }
+    .fab-print {
+      position: fixed; top: 116px; left: 12px; z-index: 150;
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; line-height: 1; cursor: pointer;
+      background: var(--bg-card-2);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .fab-print:active { transform: scale(0.93); }
+
+    .gear-fab {
+      position: fixed; top: 12px; left: 12px; z-index: 150;
+      width: 44px; height: 44px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; line-height: 1; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow: 0 6px 20px rgba(102,126,234,0.5);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gear-fab:active { transform: scale(0.93); }
+    .gear-fab.on { box-shadow: 0 0 0 2px rgba(255,255,255,0.4), 0 6px 20px rgba(102,126,234,0.7); }
+
+    .gear-btn {
+      background: linear-gradient(135deg, var(--grad-1), var(--grad-2));
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 16px rgba(102,126,234,0.45);
+      font-size: 17px;
+    }
+    .gear-btn:active { transform: scale(0.94); }
+    .gear-btn.on { box-shadow: 0 0 0 2px rgba(255,255,255,0.35), 0 4px 16px rgba(102,126,234,0.6); }
+    .unified-quick-btn.active { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; border-color: transparent; box-shadow: 0 3px 14px rgba(102,126,234,0.4); }
     .unified-quick-btn {
       background: var(--bg-card-2);
       border: 1px solid var(--glass-border);
@@ -1213,7 +1419,7 @@
       box-shadow: 0 4px 12px rgba(102,126,234,0.4);
     }
     .unified-badge-val {
-      font-size: 26px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--accent);
     }
@@ -1260,19 +1466,20 @@
 
     /* ===== MEMBER FILTERS ===== */
     .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
-      flex-wrap: wrap;
     }
     .filter-btn {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 18px;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 4px;
       border-radius: 12px;
-      font-size: 13px;
+      font-size: 12px;
+      white-space: nowrap;
       font-weight: 700;
       font-family: 'Cairo';
       cursor: pointer;
@@ -1313,6 +1520,120 @@
       box-shadow: 0 4px 18px rgba(0, 201, 167, 0.45);
     }
 
+
+    /* --- الأعضاء بالعرض --- */
+    .members-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .member-card {
+      flex-direction: column; align-items: stretch; padding: 12px 10px; gap: 7px;
+      text-align: center; border-radius: 14px;
+    }
+    .member-avatar { margin: 0 auto; width: 46px; height: 46px; font-size: 18px; border-radius: 13px; }
+    .member-info { flex: none; text-align: center; min-width: 0; }
+    .member-name { font-size: 13.5px; line-height: 1.3; }
+    .member-amount { font-size: 10.5px; line-height: 1.4; }
+    .member-status { min-width: 0; flex-direction: column; gap: 3px; }
+    .badge { font-size: 10px; padding: 4px 9px; }
+    .pay-date { font-size: 9px; }
+    .member-actions { justify-content: center; gap: 5px; }
+    .btn-action { width: 30px; height: 30px; }
+
+    /* ===== شريط الأعضاء بالعرض (سطر واحد + مربع الإضافة في الآخر) ===== */
+    .members-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 2px 10px;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .members-strip::-webkit-scrollbar { display: none; }
+    .members-strip .member-card {
+      flex: 0 0 44%;
+      min-width: 132px;
+      scroll-snap-align: start;
+      animation: none;
+    }
+    .members-strip .member-card:hover { transform: none; }
+
+    .add-member-tile {
+      flex: 0 0 44%;
+      min-width: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1.5px dashed rgba(255,192,72,0.45);
+      border-radius: 14px;
+      cursor: pointer;
+      padding: 12px 10px;
+      scroll-snap-align: start;
+      transition: all .25s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .add-member-tile:active { transform: scale(.96); border-color: rgba(255,192,72,0.8); }
+    .add-member-tile .add-plus {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; line-height: 1; font-weight: 900;
+      color: #16162e;
+      background: linear-gradient(135deg, #ffc048, #ff9f43);
+      box-shadow: 0 6px 20px rgba(255,192,72,0.35);
+    }
+
+    /* ===== اللوحة الجانبية: إعدادات / السجل / إحصائيات ===== */
+    #drawerBackdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 900; opacity: 0; pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #drawerBackdrop.on { opacity: 1; pointer-events: auto; }
+
+    #sideDrawer {
+      position: fixed; top: 0; left: 0; bottom: 0;
+      width: 56%; min-width: 252px; max-width: 430px;
+      background: var(--bg-card);
+      border-right: 1px solid var(--glass-border);
+      border-radius: 0 20px 20px 0;
+      box-shadow: 14px 0 44px rgba(0,0,0,0.5);
+      z-index: 950;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      transform: translateX(-108%);
+      transition: transform .28s cubic-bezier(.22,.61,.36,1);
+      visibility: hidden;
+    }
+    #sideDrawer.open { transform: translateX(0); visibility: visible; }
+
+    #drawerHead {
+      flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 12px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      background: var(--bg-card-2);
+    }
+    #drawerTitle { font-size: 14px; font-weight: 800; color: var(--text-bright); white-space: nowrap; }
+    #drawerClose {
+      width: 32px; height: 32px; flex: 0 0 auto;
+      border-radius: 10px; border: 1px solid var(--glass-border);
+      background: var(--glass); color: var(--text-main);
+      font-size: 14px; font-weight: 900; font-family: Cairo;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    #drawerClose:active { transform: scale(.94); }
+    #drawerBody {
+      flex: 1 1 auto; overflow-y: auto; overflow-x: hidden;
+      padding: 14px 12px 40px;
+      -webkit-overflow-scrolling: touch;
+    }
+    #drawerBody .settings-card, #drawerBody .chart-container { padding: 12px; }
+    #drawerBody .form-input { font-size: 13px; padding: 10px 12px; }
+    #drawerBody .form-label { font-size: 12px; }
+
     @media print {
       .no-print { display: none !important; }
       body { background: white; color: black; }
@@ -1352,6 +1673,7 @@
         <div class="logo-text">
           <h1 id="headerTitle">صندوق العيلة</h1>
           <p id="headerDate"></p>
+          <span class="ver-chip" id="verChip">v—</span>
         </div>
       </div>
       <div class="header-actions">
@@ -1362,10 +1684,15 @@
           <span id="roleIcon">👤</span>
           <span id="roleText">وضع العضو</span>
         </button>
-        <button class="btn-icon" onclick="exportData()" title="تصدير">📤</button>
-        <button class="btn-icon admin-only" id="btnImport" onclick="document.getElementById('importFile').click()" title="استيراد">📥</button>
-        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" style="display:none">
-        <button class="btn-icon" onclick="window.print()" title="طباعة">🖨️</button>
+      </div>
+    </div>
+    <!-- ===== سطر الأدوات + فودافون كاش ===== -->
+    <div class="header-tools no-print">
+      <button class="btn-icon admin-only" id="btnImport" onclick="document.getElementById('importFile').click()" title="استيراد">📥</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" style="display:none">
+      <div class="vf-compact" id="vfBanner" style="display:none;">
+        <button class="vf-mini-btn" onclick="payViaVodafoneCash()">💳 ادفع</button>
+        <span class="vf-mini-num" id="vfNumber" onclick="copyVfNumber()" title="اضغط لنسخ الرقم">—</span>
       </div>
     </div>
   </header>
@@ -1373,26 +1700,7 @@
   <div class="container">
 
     <!-- ===== VODAFONE CASH BANNER ===== -->
-    <div class="vf-banner no-print" id="vfBanner" style="display:none;">
-      <div class="vf-banner-content">
-        <div class="vf-logo">Vodafone<br>Cash</div>
-        <div class="vf-info">
-          <h3>💳 ادفع عن طريق فودافون كاش</h3>
-          <p>حوّل المبلغ الشهري على الرقم أدناه، ثم اضغط "أرسلت الفلوس" بجوار اسمك، وهيتسجل تلقائي بعد موافقة المسؤول</p>
-        </div>
-        <div class="vf-number-box">
-          <div class="label">رقم / رابط فودافون كاش</div>
-          <div class="vf-number" id="vfNumber">—</div>
-          <div style="display:flex; gap:6px; margin-top:8px; justify-content:center; flex-wrap:wrap;">
-            <button class="vf-copy-btn" onclick="copyVfNumber()">📋 نسخ الرقم</button>
-            <button class="vf-copy-btn" style="background:#fff; color:#e60000; font-weight:800;" onclick="payViaVodafoneCash()">💳 فتح محفظة فودافون كاش</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== UNIFIED MONTHLY AMOUNT CARD ===== -->
-    <div class="unified-card no-print" id="unifiedCard"></div>
+    <div class="update-banner no-print" id="updateBanner" style="display:none;"></div>
 
     <!-- ===== MONTH NAV ===== -->
     <div class="month-nav no-print">
@@ -1400,6 +1708,9 @@
       <select class="month-select" id="monthSelect" onchange="loadMonth()"></select>
       <button class="month-btn" onclick="changeMonth(1)">←</button>
     </div>
+    <!-- ===== UNIFIED MONTHLY AMOUNT CARD ===== -->
+    <div class="unified-card no-print" id="unifiedCard"></div>
+
 
     <!-- ===== STATS ===== -->
     <div class="stats-grid" id="statsGrid"></div>
@@ -1412,7 +1723,6 @@
       <button class="tab-btn active" id="tab-members" onclick="switchTab('members')">👥 الأعضاء</button>
       <button class="tab-btn" id="tab-chart" onclick="switchTab('chart')">📊 إحصائيات</button>
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')">📋 السجل</button>
-      <button class="tab-btn" id="tab-settings" onclick="switchTab('settings')">⚙️ إعدادات</button>
     </div>
 
     <!-- ===== MEMBERS CONTENT ===== -->
@@ -1428,6 +1738,24 @@
     <div id="content-settings" style="display:none"></div>
   </div>
 
+  <!-- ===== زر الإعدادات (أقصى الشمال فوق) ===== -->
+  <button id="btnSettingsGear" class="gear-fab no-print" onclick="switchTab('settings')" title="الإعدادات">⚙️</button>
+  <button id="btnShareFab" class="fab-share no-print" onclick="shareApp()" title="مشاركة البرنامج">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline></svg>
+  </button>
+  <button id="btnPrintFab" class="fab-print no-print" onclick="window.print()" title="طباعة">🖨️</button>
+  <button id="btnExportFab" class="fab-export no-print" onclick="exportData()" title="تصدير بيانات الصندوق">📤</button>
+
+  <!-- ===== SIDE DRAWER ===== -->
+  <div id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside id="sideDrawer" aria-hidden="true">
+    <div id="drawerHead">
+      <div id="drawerTitle">الإعدادات</div>
+      <button id="drawerClose" onclick="closeDrawer()" aria-label="إغلاق">✕</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+
   <!-- ===== MODALS ===== -->
   <div id="modalContainer"></div>
 
@@ -1437,12 +1765,13 @@
 <script>
 // ===================== DATA =====================
 const STORAGE = 'family_fund_v2';
+const APP_VERSION = '5.6';
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const AVATARS = ['🧔','👩','👨','👵','👴','🧑','👦','👧','🧓','👱','👸','🤴','👳','🧕','💁','🙋'];
 const COLORS = ['#667eea','#00c9a7','#ff6b6b','#ffc048','#00d2ff','#764ba2','#f093fb','#ff9a00','#00e5a0','#36d1dc','#5b86e5','#fc5c7d'];
 
 const DEFAULT_FIREBASE_URL = 'https://sandouq-el3ela-default-rtdb.firebaseio.com';
-const VF_CASH_LINK = 'http://vf.eg/vfcash?id=mt&qrId=rvyriU';
+const VF_CASH_LINK = 'https://vf.eg/vfcash?id=mt&qrId=rvyriU';
 
 function defaults() {
   return {
@@ -1465,12 +1794,14 @@ function defaults() {
 
 function ensureDataIntegrity(obj) {
   if (!obj) obj = defaults();
+  if (!obj.updatedAt) obj.updatedAt = 0;
   if (!obj.settings) obj.settings = {};
   if (!obj.settings.fundName) obj.settings.fundName = 'صندوق العيلة';
   if (!obj.settings.defaultAmount) obj.settings.defaultAmount = 200;
   if (!obj.settings.currency) obj.settings.currency = 'ج.م';
   if (!obj.settings.vfNumber) obj.settings.vfNumber = '';
   if (!obj.settings.vfLink) obj.settings.vfLink = VF_CASH_LINK;
+  if (/^http:\/\/vf\.eg/i.test(obj.settings.vfLink)) obj.settings.vfLink = obj.settings.vfLink.replace(/^http:\/\//i, 'https://');
   if (!obj.settings.adminPin) obj.settings.adminPin = getAdminPin();
   if (!obj.settings.cloudUrl) obj.settings.cloudUrl = DEFAULT_FIREBASE_URL;
   if (!obj.settings.fundRoom) obj.settings.fundRoom = 'family_main';
@@ -1516,11 +1847,59 @@ if (roomParam) {
 // Role: 'admin' or 'user' (default is user for regular family members)
 let currentRole = localStorage.getItem('family_fund_role') || 'user';
 
+let _localSaveAt = 0;
+let _pushPending = false;
+let _dirty = false;
+let _pushRetryTimer = null;
+let _pushFails = 0;
+
+function verNum(v) {
+  return String(v || '0').split('.').reduce(function (a, x) { return a * 100 + (parseInt(x, 10) || 0); }, 0);
+}
+
+function stampAppVersion() {
+  try {
+    if (!D.settings) D.settings = {};
+    const cur = D.settings.appVersion || '0';
+    if (verNum(APP_VERSION) > verNum(cur)) D.settings.appVersion = APP_VERSION;
+  } catch (e) {}
+}
+
+function checkUpdateBanner() {
+  const el = document.getElementById('updateBanner');
+  if (!el) return;
+  const remote = D.settings && D.settings.appVersion;
+  if (remote && verNum(remote) > verNum(APP_VERSION)) {
+    el.style.display = '';
+    el.innerHTML = '⬆️ فيه نسخة أحدث من البرنامج (v' + remote + ') — اطلبها من المالك يبعتهالك';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
 function save(skipCloud = false) {
-  localStorage.setItem(STORAGE, JSON.stringify(D));
+  stampAppVersion();
+  D.updatedAt = Date.now();
+  _localSaveAt = Date.now();
+  _dirty = true;
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(D));
+  } catch (e) {
+    toast('⚠️ الذاكرة اتملّت، امسح صورة قديمة وجرب تاني', 'error');
+    return;
+  }
   if (!skipCloud) {
     pushToCloud();
   }
+}
+
+function schedulePushRetry() {
+  _pushFails++;
+  if (_pushRetryTimer) return;
+  _pushRetryTimer = setTimeout(function () {
+    _pushRetryTimer = null;
+    if (_pushPending) pushToCloud();
+  }, 8000);
 }
 
 // ===================== REAL-TIME CLOUD SYNC =====================
@@ -1572,9 +1951,14 @@ async function pushToCloud() {
       body: JSON.stringify(D)
     });
     if (res.ok) {
+      _pushPending = false;
+      _pushFails = 0;
+      _dirty = false;
       updateSyncStatus('online');
       return true;
     } else {
+      _pushPending = true;
+      schedulePushRetry();
       updateSyncStatus('offline');
       if (res.status === 401) {
         toast('⚠️ قاعدة بيانات Firebase ترفض الكتابة (Permission Denied). ادخل على تبويب Rules واجعل read: true و write: true', 'error');
@@ -1585,8 +1969,10 @@ async function pushToCloud() {
     }
   } catch (err) {
     console.error('Cloud push error:', err);
+    _pushPending = true;
+    schedulePushRetry();
     updateSyncStatus('offline');
-    toast('⚠️ تعذر الاتصال بـ Firebase: تأكد من صحة الرابط أو جرب بدون بروكسي', 'error');
+    toast('⚠️ محفوظ على الموبايل. هيتم الرفع للسحابة أول ما النت يرجع', 'error');
     return false;
   }
 }
@@ -1603,6 +1989,18 @@ function applyRemoteData(remoteData, silent = false) {
   if (!remoteData.settings.fundRoom) remoteData.settings.fundRoom = curRoom;
   if (!remoteData.settings.adminPin) remoteData.settings.adminPin = curPin;
 
+  const _rt = remoteData.updatedAt || 0;
+  const _lt = D.updatedAt || 0;
+  if (_rt && _lt && _rt < _lt) { pushToCloud(); return; }
+  try {
+    (remoteData.members || []).forEach(function (rm) {
+      const lm = (D.members || []).find(function (x) { return x.id === rm.id; });
+      if (!lm) return;
+      if (lm.photo && !rm.photo && !(lm.photoAt && rm.photoAt && rm.photoAt > lm.photoAt)) {
+        rm.photo = lm.photo; rm.emoji = '';
+      }
+    });
+  } catch (e) {}
   if (JSON.stringify(remoteData) !== JSON.stringify(D)) {
     D = remoteData;
     localStorage.setItem(STORAGE, JSON.stringify(D));
@@ -1617,6 +2015,8 @@ async function pullFromCloud(silent = false) {
     updateSyncStatus('local');
     return;
   }
+  if (Date.now() - _localSaveAt < 9000) return;
+  if ((_pushPending || _dirty) && Date.now() - _localSaveAt < 45000) return;
   try {
     const sep = endpoint.includes('?') ? '&' : '?';
     const cacheBusterUrl = `${endpoint}${sep}_t=${Date.now()}`;
@@ -1653,6 +2053,7 @@ function initRealtimeSync() {
       syncEventSource = new EventSource(endpoint);
       syncEventSource.addEventListener('put', (e) => {
         try {
+          if (_dirty) { pushToCloud(); return; }
           const msg = JSON.parse(e.data);
           if (msg && msg.path === '/' && msg.data && msg.data.members) {
             applyRemoteData(msg.data, false);
@@ -1676,17 +2077,46 @@ function initRealtimeSync() {
   if (syncPollingTimer) clearInterval(syncPollingTimer);
   syncPollingTimer = setInterval(() => {
     pullFromCloud(true);
-  }, 3000);
+  }, 2000);
 }
+
+let _lastScrollY = 0;
+let _lastScrollT = 0;
+window.addEventListener('scroll', function () {
+  const now = Date.now();
+  if (now - _lastScrollT < 60) return;
+  _lastScrollT = now;
+  const y = window.scrollY || document.documentElement.scrollTop || 0;
+  const dy = y - _lastScrollY;
+  if (y < 40) {
+    document.body.classList.remove('hdr-hidden');
+  } else if (dy > 6) {
+    document.body.classList.add('hdr-hidden');
+  } else if (dy < -6) {
+    document.body.classList.remove('hdr-hidden');
+  }
+  _lastScrollY = y;
+}, { passive: true });
+
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) {
+    if (_dirty) { pushToCloud(); }
+    else { _localSaveAt = 0; pullFromCloud(true); }
+  }
+});
 
 function updateSyncStatus(status) {
   const el = document.getElementById('syncIndicator');
   if (!el) return;
+  if (_dirty && status !== 'syncing') { status = 'pending'; }
   if (status === 'online') {
     el.innerHTML = '<span class="status-dot online"></span> متزامن لحظياً';
     el.title = '🟢 المزامنة اللحظية نشطة — أي تعديل من المدير يظهر فوراً';
   } else if (status === 'syncing') {
     el.innerHTML = '<span class="status-dot syncing"></span> جاري المزامنة...';
+  } else if (status === 'pending') {
+    el.innerHTML = '<span class="status-dot offline"></span> في تعديلات لسه ما اترفعتش';
+    el.title = 'اضغط لمحاولة الرفع تاني';
   } else if (status === 'offline') {
     el.innerHTML = '<span class="status-dot offline"></span> غير متصل بالسحابة';
     el.title = '🔴 تعذر الاتصال بقاعدة البيانات السحابية';
@@ -1696,11 +2126,20 @@ function updateSyncStatus(status) {
   }
 }
 
-function handleSyncBadgeClick() {
-  if (currentRole === 'admin') {
-    switchTab('settings');
-  } else {
-    toast('📡 حالة المزامنة: ' + (D.settings.cloudUrl ? 'متصل بالسحابة وتحديثات المدير تظهر لحظياً' : 'يعمل على الذاكرة المحلية'), 'info');
+async function handleSyncBadgeClick() {
+  if (!D.settings.cloudUrl) {
+    toast('📡 يعمل على الذاكرة المحلية — ضيف رابط السحابة من الإعدادات', 'info');
+    return;
+  }
+  toast('🔄 جاري المزامنة...', 'info');
+  updateSyncStatus('syncing');
+  _pushPending = false;
+  _pushFails = 0;
+  const ok = await pushToCloud();
+  if (ok) {
+    _localSaveAt = 0;
+    await pullFromCloud(false);
+    toast('✅ تمت المزامنة', 'success');
   }
 }
 
@@ -1777,6 +2216,13 @@ function handleRoleClick() {
     toast('👤 تم التحويل إلى وضع العضو (استعراض فقط)', 'info');
     renderAll();
   } else {
+    if (rememberPinEnabled() && getSavedPin() && getSavedPin() === getAdminPin()) {
+      currentRole = 'admin';
+      localStorage.setItem('family_fund_role', 'admin');
+      toast('👑 وضع المدير', 'success');
+      renderAll();
+      return;
+    }
     showPinModal();
   }
 }
@@ -1788,7 +2234,7 @@ function showPinModal() {
         <div class="modal-title">🔐 تسجيل دخول المدير</div>
         <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">أدخل رمز المرور للتحكم في إدارة الأعضاء وتسجيل السداد والإعدادات:</p>
         <div class="form-group">
-          <input class="form-input" type="password" id="adminPinInput" placeholder="" autocomplete="off" style="text-align:center; font-size:22px; letter-spacing:4px;">
+          <input class="form-input" type="tel" inputmode="numeric" pattern="[0-9]*" id="adminPinInput" placeholder="" autocomplete="off" style="text-align:center; font-size:22px; letter-spacing:4px;">
         </div>
         <p style="font-size:11px; color:var(--text-muted); margin-top:-8px; margin-bottom:16px; text-align:center;">
           الرمز الافتراضي: <b>1234</b> (يمكن تغييره من الإعدادات)
@@ -1802,7 +2248,17 @@ function showPinModal() {
       </div>
     </div>
   `;
+  pendingMemberPhoto = null; pendingMemberEmoji = null;
   document.getElementById('modalContainer').innerHTML = html;
+  document.querySelectorAll('#emojiRow .emoji-pick').forEach(b => {
+    b.onclick = () => {
+      pendingMemberEmoji = b.dataset.emoji;
+      document.querySelectorAll('#emojiRow .emoji-pick').forEach(x => x.style.outline = '');
+      b.style.outline = '2px solid var(--accent, #17b98c)';
+      const pv = document.getElementById('photoPreview'); if (pv) pv.innerHTML = '';
+      pendingMemberPhoto = '';
+    };
+  });
   setTimeout(() => {
     const inp = document.getElementById('adminPinInput');
     if (inp) {
@@ -1816,9 +2272,27 @@ function getAdminPin() {
   return localStorage.getItem('family_fund_pin') || D.settings.adminPin || '1234';
 }
 
+// ===== حفظ كلمة المرور على الجهاز لسهولة التنقل بين المدير والعضو =====
+function getSavedPin() { return localStorage.getItem('family_fund_pin_saved') || ''; }
+function setSavedPin(p) {
+  if (p) localStorage.setItem('family_fund_pin_saved', p);
+  else localStorage.removeItem('family_fund_pin_saved');
+}
+function rememberPinEnabled() { return localStorage.getItem('family_fund_remember') !== '0'; }
+function setRememberPin(on) {
+  localStorage.setItem('family_fund_remember', on ? '1' : '0');
+  if (!on) setSavedPin('');
+  toast(on ? '✅ هيفضل فاكر كلمة المرور على الجهاز ده' : '🔒 هيسألك كلمة المرور كل مرة تدخل فيها وضع المدير', 'info');
+}
+function toggleRememberPin() {
+  const chk = document.getElementById('rememberPinChk');
+  setRememberPin(!!(chk && chk.checked));
+}
+
 function setAdminPin(pin) {
   const p = (pin || '1234').trim();
   localStorage.setItem('family_fund_pin', p);
+  setSavedPin('');
   D.settings.adminPin = p;
   save();
 }
@@ -1848,11 +2322,14 @@ function verifyPin() {
   const entered = inp ? inp.value.trim() : '';
   const correct = getAdminPin();
   if (entered === correct) {
+    if (rememberPinEnabled()) setSavedPin(entered);
     currentRole = 'admin';
     localStorage.setItem('family_fund_role', 'admin');
     closeModal();
     toast('👑 مرحباً بك يا مدير الصندوق!', 'success');
     renderAll();
+    const pt = _pendingTab; _pendingTab = null;
+    if (pt) setTimeout(() => switchTab(pt), 60);
   } else {
     toast('❌ رمز المرور غير صحيح', 'error');
     if (inp) inp.value = '';
@@ -1875,9 +2352,7 @@ function renderUnifiedCard() {
         </div>
         <div class="unified-controls">
           <div class="unified-quick-btns">
-            <button class="unified-quick-btn" onclick="applyUnifiedAmount(100)">100 ${cur}</button>
-            <button class="unified-quick-btn" onclick="applyUnifiedAmount(150)">150 ${cur}</button>
-            <button class="unified-quick-btn" onclick="applyUnifiedAmount(200)">200 ${cur}</button>
+            ${[100,200,300,400].map(v => `<button class="unified-quick-btn ${Number(defAmount)===v?'active':''}" onclick="applyUnifiedAmount(${v})">${v} ${cur}</button>`).join('')}
           </div>
           <div style="display:flex; align-items:center; gap:6px;">
             <input type="number" id="customUnifiedInp" value="${defAmount}" class="unified-input" placeholder="مبلغ">
@@ -1923,9 +2398,13 @@ function updateTabsVisibility() {
   const tabSet = document.getElementById('tab-settings');
   const tabHist = document.getElementById('tab-history');
   const btnImp = document.getElementById('btnImport');
-  if (tabSet) tabSet.style.display = currentRole === 'admin' ? '' : 'none';
-  if (tabHist) tabHist.style.display = currentRole === 'admin' ? '' : 'none';
+  if (tabSet) tabSet.style.display = '';
+  if (tabHist) tabHist.style.display = '';
   if (btnImp) btnImp.style.display = currentRole === 'admin' ? '' : 'none';
+  const btnPrintFab = document.getElementById('btnPrintFab');
+  if (btnPrintFab) btnPrintFab.style.display = currentRole === 'admin' ? '' : 'none';
+  const btnExportFab = document.getElementById('btnExportFab');
+  if (btnExportFab) btnExportFab.style.display = currentRole === 'admin' ? '' : 'none';
   // If user was on settings/history, switch to members
   const curActiveTab = document.querySelector('.tab-btn.active')?.id;
   if (currentRole === 'user' && (curActiveTab === 'tab-settings' || curActiveTab === 'tab-history')) {
@@ -1936,7 +2415,10 @@ function updateTabsVisibility() {
 // ===================== RENDER =====================
 function renderAll() {
   ensureDataIntegrity(D);
+  checkUpdateBanner();
   document.getElementById('headerDate').textContent = monthLabel(curMonth);
+  const _vc = document.getElementById('verChip');
+  if (_vc) _vc.textContent = 'v' + APP_VERSION;
   renderRoleBadge();
   renderVfBanner();
   renderUnifiedCard();
@@ -2092,7 +2574,6 @@ function renderMembers() {
         <h2 class="section-title">👥 أعضاء الصندوق</h2>
         ${currentRole === 'user' ? '<p style="font-size:11px; color:var(--text-muted); margin-top:2px;">لوحة الاستعراض — عرض الأعضاء وحالة السداد الشهرية</p>' : ''}
       </div>
-      ${currentRole === 'admin' ? '<button class="btn-add no-print" onclick="showModal(\'add\')">➕ إضافة عضو</button>' : ''}
     </div>
   `;
 
@@ -2115,15 +2596,25 @@ function renderMembers() {
   `;
 
   // Determine list based on active filter
-  let listToDisplay = D.members;
+  // ترتيب: المسددين الأول (على اليمين في الواجهة)، وبعدهم اللي لسه ما سددوش (بالاسم الثاني)
+  const secondName = (m) => {
+    const parts = String(m.name || '').trim().split(/\s+/);
+    return (parts[1] || parts[0] || '').trim();
+  };
+  const bySecondName = (a, b) => secondName(a).localeCompare(secondName(b), 'ar') || String(a.name||'').localeCompare(String(b.name||''), 'ar');
+  const paidTime = (m) => {
+    const d = mp[m.id] && mp[m.id].date ? new Date(mp[m.id].date).getTime() : 0;
+    return isNaN(d) ? 0 : d;
+  };
+  const paidList = D.members.filter(m => mp[m.id]?.paid).slice().sort((a, b) => paidTime(a) - paidTime(b));
+  const unpaidList = D.members.filter(m => !mp[m.id]?.paid).slice().sort(bySecondName);
+
+  let listToDisplay;
   if (currentMemberFilter === 'paid') {
-    listToDisplay = D.members.filter(m => mp[m.id]?.paid);
+    listToDisplay = paidList;
   } else if (currentMemberFilter === 'unpaid') {
-    listToDisplay = D.members.filter(m => !mp[m.id]?.paid);
+    listToDisplay = unpaidList;
   } else {
-    // "عرض الكل": المسددين يظهروا أولاً ثم الذين لم يسددوا
-    const paidList = D.members.filter(m => mp[m.id]?.paid);
-    const unpaidList = D.members.filter(m => !mp[m.id]?.paid);
     listToDisplay = [...paidList, ...unpaidList];
   }
 
@@ -2140,8 +2631,11 @@ function renderMembers() {
       }
     }
     html += `<div class="empty-state fade-up"><div class="icon">${emptyIcon}</div><p>${emptyMsg}</p></div>`;
+    if (currentRole === 'admin') {
+      html += `<div class="members-strip"><div class="add-member-tile no-print" role="button" onclick="showModal('add')" title="إضافة عضو"><span class="add-plus">➕</span></div></div>`;
+    }
   } else {
-    html += '<div class="members-grid">';
+    html += '<div class="members-strip">';
     listToDisplay.forEach((m, i) => {
       const origIdx = D.members.findIndex(x => x.id === m.id);
       const mi = origIdx >= 0 ? origIdx : i;
@@ -2163,7 +2657,7 @@ function renderMembers() {
                 : `<button class="btn-action pay" onclick="showModal('pay','${m.id}')" title="تسجيل سداد">💵</button>
                    <button class="btn-action" style="font-size:12px;" onclick="sendPendingPayment('${m.id}')" title="أرسلت فودافون كاش">📱</button>`
             }
-            <button class="btn-action edit" onclick="showModal('edit','${m.id}')" title="تعديل الاسم">✏️</button>
+            <button class="btn-action edit" onclick="showModal('edit','${m.id}')" title="تعديل الصورة">📷</button>
             <button class="btn-action delete" onclick="removeMember('${m.id}')" title="حذف">🗑️</button>
           </div>
         `;
@@ -2177,14 +2671,15 @@ function renderMembers() {
                 ? '<span style="font-size:11px; color:var(--warning); font-weight:700;">طلبك قيد المراجعة ⏳</span>'
                 : `<button class="btn-action btn-pay-vf" style="width:auto; padding:6px 18px; font-size:12px; gap:6px; font-weight:800; background:linear-gradient(135deg, #e60000, #ff3838); color:#fff; border-radius:10px; border:none; box-shadow:0 3px 12px rgba(230,0,0,0.35); cursor:pointer;" onclick="payViaVodafoneCash('${m.id}')" title="فتح رابط محفظة فودافون كاش للسداد">💳 سداد</button>`
             }
+            <button class="btn-action edit" onclick="showModal('edit','${m.id}')" title="تعديل الصورة">📷</button>
           </div>
         `;
       }
 
       html += `
-        <div class="member-card slide-in" style="animation-delay:${i*0.06}s">
+        <div class="member-card slide-in" data-mid="${m.id}" style="animation-delay:${i*0.06}s">
           <div class="member-avatar" style="background: linear-gradient(135deg, ${memberColor(mi)}, ${memberColor(mi+3)})">
-            ${memberAvatar(mi)}
+            ${m.photo ? `<img src="${m.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:13px;display:block">` : (m.emoji || memberAvatar(mi))}
           </div>
           <div class="member-info">
             <div class="member-name">${m.name}</div>
@@ -2200,11 +2695,30 @@ function renderMembers() {
         </div>
       `;
     });
+    if (currentRole === 'admin') {
+      html += `<div class="add-member-tile no-print" role="button" onclick="showModal('add')" title="إضافة عضو"><span class="add-plus">➕</span></div>`;
+    }
     html += '</div>';
   }
 
   document.getElementById('content-members').innerHTML = html;
 }
+
+let _tapId = null, _tapAt = 0;
+document.addEventListener('click', function(e) {
+  if (e.target.closest('.member-actions')) return;
+  const card = e.target.closest('.member-card');
+  if (!card) return;
+  const id = card.dataset.mid;
+  if (!id) return;
+  const now = Date.now();
+  if (_tapId === id && now - _tapAt < 500) {
+    _tapId = null; _tapAt = 0;
+    showModal('edit', id);
+    return;
+  }
+  _tapId = id; _tapAt = now;
+});
 
 function renderChart() {
   if (!D.payments) D.payments = {};
@@ -2333,84 +2847,102 @@ function renderHistory() {
   `;
 }
 
+function toggleSetSec(el) {
+  const sec = el.closest ? el.closest('.set-sec') : null;
+  if (sec) sec.classList.toggle('open');
+}
+
 function renderSettings() {
-  document.getElementById('content-settings').innerHTML = `
-    <div class="settings-card fade-up">
-      <div class="form-group">
-        <label class="form-label">اسم الصندوق</label>
-        <input class="form-input" id="setName" value="${D.settings.fundName}">
-      </div>
-      <div class="form-group">
-        <label class="form-label">قيمة الاشتراك الشهري الموحد للجميع</label>
-        <input class="form-input" type="number" id="setAmount" value="${D.settings.defaultAmount}">
-        <p style="font-size:11px; color:var(--text-muted); margin-top:4px;">تغيير هذا المبلغ سيطبّق تلقائياً على جميع الأعضاء المسجلين والجدد.</p>
-      </div>
-      <div class="form-group">
-        <label class="form-label">العملة</label>
-        <select class="form-select" id="setCurrency">
-          ${['ج.م|جنيه مصري','ر.س|ريال سعودي','د.إ|درهم إماراتي','د.ك|دينار كويتي','د.أ|دينار أردني','$|دولار أمريكي']
-            .map(x => { const [v,l]=x.split('|'); return `<option value="${v}" ${v===D.settings.currency?'selected':''}>${l} (${v})</option>`; }).join('')}
-        </select>
-      </div>
-      <div class="form-group" style="padding-top:16px; border-top:1px solid var(--glass-border);">
-        <label class="form-label" style="color:var(--vodafone-red);">📱 رقم فودافون كاش</label>
-        <input class="form-input" id="setVfNumber" placeholder="مثال: 01012345678" value="${D.settings.vfNumber||''}" style="direction:ltr; text-align:center; font-size:18px; letter-spacing:2px;">
-        <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">أدخل رقم فودافون كاش لاستقبال المدفوعات. سيظهر في بانر أعلى الصفحة.</p>
+  const sec = (icon, title, open, body) => `
+    <div class="set-sec ${open ? 'open' : ''}">
+      <button type="button" class="set-sec-head" onclick="toggleSetSec(this)">
+        <span class="sec-ico">${icon}</span>
+        <span>${title}</span>
+        <span class="chev">▾</span>
+      </button>
+      <div class="set-sec-body">${body}</div>
+    </div>`;
 
-        <label class="form-label" style="color:var(--vodafone-red); margin-top:12px;">🔗 رابط محفظة فودافون كاش (رابط السداد المباشر)</label>
-        <input class="form-input" id="setVfLink" placeholder="http://vf.eg/vfcash?..." value="${D.settings.vfLink||VF_CASH_LINK}" style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
-        <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">الرابط الذي يفتح للعضو تلقائياً عند الضغط على زر "سداد".</p>
+  const fundBody = `
+    <div class="form-group">
+      <label class="form-label">اسم الصندوق</label>
+      <input class="form-input" id="setName" value="${D.settings.fundName}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">قيمة الاشتراك الشهري الموحد للجميع</label>
+      <input class="form-input" type="number" id="setAmount" value="${D.settings.defaultAmount}">
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+        ${[100,200,300,400].map(v => `<button type="button" class="unified-quick-btn ${Number(D.settings.defaultAmount)===v?'active':''}" onclick="document.getElementById('setAmount').value=${v};applyUnifiedAmount(${v})">${v}</button>`).join('')}
       </div>
-      <div class="form-group" style="padding-top:16px; border-top:1px solid var(--glass-border);">
-        <label class="form-label" style="color:var(--warning); font-size:14px; font-weight:800;">🔐 رمز مرور لوحة المدير (PIN)</label>
-        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px;">
-          <input class="form-input" id="setAdminPin" value="${getAdminPin()}" placeholder="" autocomplete="off" style="text-align:center; font-size:18px; letter-spacing:4px; max-width:180px;">
-          <button type="button" class="btn-save" style="padding:10px 18px; font-size:13px; font-weight:bold; background:linear-gradient(135deg, var(--warning), #ff9a00); color:#000;" onclick="changeAdminPinDirectly()">
-            تغيير الرمز 🔒
-          </button>
-        </div>
-        <p style="font-size:11px; color:var(--text-muted); margin-top:6px;">الرمز المستخدم لحماية لوحة الإدارة ومنع الأعضاء العاديين من تأكيد السداد لأنفسهم.</p>
-      </div>
+      <p class="hint-line">تغيير المبلغ بيطبّق على كل الأعضاء المسجلين والجدد.</p>
+    </div>
+    <div class="form-group" style="margin-bottom:0;">
+      <label class="form-label">العملة</label>
+      <select class="form-select" id="setCurrency">
+        ${['ج.م|جنيه مصري','ر.س|ريال سعودي','د.إ|درهم إماراتي','د.ك|دينار كويتي','د.أ|دينار أردني','$|دولار أمريكي']
+          .map(x => { const [v,l]=x.split('|'); return `<option value="${v}" ${v===D.settings.currency?'selected':''}>${l} (${v})</option>`; }).join('')}
+      </select>
+    </div>`;
 
-      <!-- Cloud Realtime Sync Section -->
-      <div class="form-group" style="padding-top:16px; border-top:1px solid var(--glass-border);">
-        <label class="form-label" style="color:var(--accent); font-size:14px; font-weight:800;">
-          ☁️ المزامنة السحابية اللحظية (Real-Time Cloud Sync)
-        </label>
-        <p style="font-size:11px; color:var(--text-muted); margin-bottom:12px;">
-          لربط هواتف جميع أفراد العائلة بحيث تظهر تحديثاتك فوراً على شاشاتهم في نفس اللحظة:
-        </p>
+  const vfBody = `
+    <div class="form-group">
+      <label class="form-label" style="color:var(--vodafone-red);">📱 رقم فودافون كاش</label>
+      <input class="form-input" id="setVfNumber" placeholder="مثال: 01012345678" value="${D.settings.vfNumber||''}" style="direction:ltr; text-align:center; font-size:18px; letter-spacing:2px;">
+      <p class="hint-line">الرقم اللي بيظهر في المربع الأحمر فوق.</p>
+    </div>
+    <div class="form-group" style="margin-bottom:0;">
+      <label class="form-label" style="color:var(--vodafone-red);">🔗 رابط محفظة فودافون كاش</label>
+      <input class="form-input" id="setVfLink" placeholder="http://vf.eg/vfcash?..." value="${D.settings.vfLink||VF_CASH_LINK}" style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
+      <p class="hint-line">الرابط اللي بيفتح للعضو لما يدوس «ادفع».</p>
+    </div>`;
 
-        <label class="form-label">رابط قاعدة بيانات Firebase (Realtime Database)</label>
-        <input class="form-input" id="setCloudUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${D.settings.cloudUrl||''}" style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
-        
-        <label class="form-label" style="margin-top:10px;">كود غرفة الصندوق (Fund ID)</label>
-        <input class="form-input" id="setFundRoom" placeholder="مثال: family-fund-2026" value="${D.settings.fundRoom||'family_main'}" style="direction:ltr; text-align:center; font-weight:bold; font-size:14px;">
-
-        <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-          <button type="button" class="btn-save" style="flex:1; background:linear-gradient(135deg, #10ac84, #00c9a7); font-size:12px; padding:10px 14px;" onclick="testFirebaseConnection()">
-            ⚡ اختبار الاتصال بـ Firebase الآن
-          </button>
-          <button class="btn-save" type="button" style="flex:1; background:linear-gradient(135deg, var(--accent), #00a8ff); font-size:12px; padding:10px 14px;" onclick="copyFamilyShareLink()">
-            🔗 نسخ رابط العائلة المتزامن (للواتساب)
-          </button>
-        </div>
-
-        <div style="background:rgba(0,210,255,0.06); border:1px solid rgba(0,210,255,0.2); border-radius:12px; padding:14px; margin-top:14px; font-size:12px; line-height:1.8; color:var(--text-main);">
-          💡 <b>كيف تشغل المزامنة اللحظية في 3 خطوات بسيطة:</b><br>
-          1️⃣ ادخل على <a href="https://console.firebase.google.com" target="_blank" style="color:var(--accent); font-weight:bold;">Firebase Console</a> وأنشئ مشروعاً مجانياً.<br>
-          2️⃣ اضغط <b>Build</b> ثم <b>Realtime Database</b> واضغط <b>Create Database</b>.<br>
-          3️⃣ ⚠️ <b>الخطوة الأهم (Rules):</b> ادخل على تبويب <b>Rules (القواعد)</b> وضع الكود التالي ثم اضغط <b>Publish</b>:<br>
-          <pre style="background:rgba(0,0,0,0.4); padding:8px 12px; border-radius:8px; margin:6px 0; font-family:monospace; direction:ltr; text-align:left; color:#00e5a0; font-size:13px;">{ "rules": { ".read": true, ".write": true } }</pre>
-          4️⃣ انسخ الرابط الموجود أعلى الداتابيز (ينتهي بـ <code>firebaseio.com</code> أو <code>firebasedatabase.app</code>) والصقه في الخانة أعلاه واضغط <b>اختبار الاتصال</b>.
-        </div>
-      </div>
-
-      <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
-        <button class="btn-save" onclick="saveSettings()">💾 حفظ الإعدادات</button>
-        <button class="btn-danger" onclick="confirmReset()">🗑️ مسح جميع البيانات</button>
+  const secBody = `
+    <div class="form-group">
+      <label class="form-label" style="color:var(--warning); font-size:13px; font-weight:800;">🔐 رمز مرور لوحة المدير (PIN)</label>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+        <input class="form-input" id="setAdminPin" value="${getAdminPin()}" placeholder="" autocomplete="off" style="text-align:center; font-size:18px; letter-spacing:4px; max-width:150px;">
+        <button type="button" class="btn-save" style="padding:10px 16px; font-size:12px; font-weight:bold; background:linear-gradient(135deg, var(--warning), #ff9a00); color:#000;" onclick="changeAdminPinDirectly()">تغيير الرمز 🔒</button>
       </div>
     </div>
+    <label style="display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:700; color:var(--text-main); cursor:pointer;">
+      <input type="checkbox" id="rememberPinChk" ${rememberPinEnabled() ? 'checked' : ''} onchange="toggleRememberPin()" style="width:18px; height:18px; accent-color:var(--accent); cursor:pointer;">
+      <span>حفظ كلمة المرور على الجهاز ده (تنقّل أسرع)</span>
+    </label>
+    <p class="hint-line">لو شيلت العلامة، هيطلب الرمز كل مرة تدخل وضع المدير.</p>`;
+
+  const cloudBody = `
+    <div class="form-group">
+      <label class="form-label">رابط قاعدة بيانات Firebase</label>
+      <input class="form-input" id="setCloudUrl" placeholder="https://your-project-default-rtdb.firebaseio.com" value="${D.settings.cloudUrl||''}" style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
+    </div>
+    <div class="form-group">
+      <label class="form-label">كود غرفة الصندوق (Fund ID)</label>
+      <input class="form-input" id="setFundRoom" placeholder="مثال: family_main" value="${D.settings.fundRoom||'family_main'}" style="direction:ltr; text-align:center; font-weight:bold; font-size:14px;">
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" class="btn-save" style="flex:1; background:linear-gradient(135deg, #10ac84, #00c9a7); font-size:12px; padding:10px 12px;" onclick="testFirebaseConnection()">⚡ اختبار الاتصال</button>
+      <button type="button" class="btn-save" style="flex:1; background:linear-gradient(135deg, var(--accent), #00a8ff); font-size:12px; padding:10px 12px;" onclick="copyFamilyShareLink()">🔗 نسخ رابط العائلة</button>
+    </div>
+    <details style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+      <summary style="cursor:pointer; font-weight:800; color:var(--accent);">إزاي أشغّل المزامنة؟ (3 خطوات)</summary>
+      <div style="line-height:1.8; margin-top:8px;">
+        1️⃣ افتح Firebase Console واعمل مشروع مجاني.<br>
+        2️⃣ Build ← Realtime Database ← Create Database.<br>
+        3️⃣ تبويب Rules وانشر: <code style="direction:ltr; display:inline-block;">{ "rules": { ".read": true, ".write": true } }</code><br>
+        وبعدين انسخ رابط الداتابيز وحطه فوق واضغط اختبار الاتصال.
+      </div>
+    </details>`;
+
+  document.getElementById('content-settings').innerHTML = `
+    ${sec('🏦', 'بيانات الصندوق', true, fundBody)}
+    ${sec('📱', 'فودافون كاش', false, vfBody)}
+    ${sec('☁️', 'المزامنة السحابية', false, cloudBody)}
+    ${sec('🔐', 'الأمان', false, secBody)}
+    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
+      <button class="btn-save" onclick="saveSettings()">💾 حفظ الإعدادات</button>
+      <button class="btn-danger" onclick="confirmReset()">🗑️ مسح كل البيانات</button>
+    </div>
+    <p style="text-align:center; font-size:10px; color:var(--text-muted); margin-top:14px;">صندوق العيلة — الإصدار ${APP_VERSION}</p>
   `;
 }
 
@@ -2562,17 +3094,46 @@ function showModal(type, memberId) {
     `;
   } else if (type === 'edit') {
     const m = D.members.find(x => x.id === memberId);
+    _photoGallery = [];
+    (D.members || []).forEach(mm => { if (mm.photo && _photoGallery.indexOf(mm.photo) === -1) _photoGallery.push(mm.photo); });
     html = `
       <div class="modal-overlay" onclick="closeModal(event)">
-        <div class="modal-box" onclick="event.stopPropagation()">
-          <div class="modal-title">✏️ تعديل اسم العضو</div>
+        <div class="modal-box photo-modal" onclick="event.stopPropagation()">
+          <div class="modal-title">📷 صورة العضو</div>
           <input type="hidden" id="editId" value="${memberId}">
-          <div class="form-group">
-            <label class="form-label">اسم العضو</label>
-            <input class="form-input" id="editName" value="${m.name}">
+          <div style="text-align:center;">
+            <div id="photoEditorWrap" style="position:relative;width:170px;height:170px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid var(--glass-border);background:var(--bg-card-2);touch-action:none;">
+              <canvas id="photoCanvas" width="170" height="170" style="display:block;width:170px;height:170px;"></canvas>
+              <div id="photoEmpty" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--text-muted);font-size:12px;pointer-events:none;">
+                <div style="font-size:34px;">📷</div><div>اختار صورة الأول</div>
+              </div>
+              <div id="emojiPreview" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-size:70px;pointer-events:none;background:linear-gradient(135deg, rgba(102,126,234,0.25), rgba(118,75,162,0.25));"></div>
+            </div>
+            <div id="photoTools" style="display:none;justify-content:center;gap:8px;margin-top:10px;">
+              <button type="button" class="btn-action" onclick="peRotate(-90)" title="لف شمال">↺</button>
+              <button type="button" class="btn-action" onclick="peRotate(90)" title="لف يمين">↻</button>
+              <button type="button" class="btn-action" onclick="peZoom(1.2)" title="تكبير">➕</button>
+              <button type="button" class="btn-action" onclick="peZoom(0.83)" title="تصغير">➖</button>
+            </div>
+            <div id="photoHint" style="display:none;font-size:11px;color:var(--text-muted);margin-top:6px;">اسحب الصورة بصباعك تحرّكها، و↺ ↻ تلفها</div>
+            ${currentRole === 'admin'
+              ? `<input class="form-input" id="editName" value="${String(m.name||'').replace(/"/g,'&quot;')}" style="margin-top:8px;text-align:center;font-weight:800;font-size:14px;" placeholder="اسم العضو">`
+              : `<div style="font-size:14px;font-weight:800;color:var(--text-bright);margin-top:6px;">${m.name}</div>`}
           </div>
-          <div class="modal-btns">
-            <button class="confirm" onclick="saveEdit()">حفظ التعديل ✅</button>
+          <div class="form-group" style="margin-top:8px;">
+            <label class="form-label" style="text-align:center; display:block; font-size:12px;">أو اختار أيقونة</label>
+            <div id="emojiRow" style="display:flex;flex-wrap:wrap;gap:4px;justify-content:center;">
+              ${_photoGallery.map((p,i)=>`<button type="button" class="emoji-pick photo-pick" data-pidx="${i}" title="صورة محفوظة" style="background:var(--glass);border:1px solid var(--glass-border);border-radius:9px;padding:2px;cursor:pointer;line-height:0;"><img src="${p}" style="width:26px;height:26px;border-radius:7px;object-fit:cover;display:block;"></button>`).join('')}
+              ${['👨','👩','👦','👧','🧑','👴','👵','🧒','👶','🧕','👨‍🦱','👩‍🦰','🙂','😀','🌟','💚'].map(e=>`<button type="button" class="emoji-pick" data-emoji="${e}" style="font-size:18px;line-height:1;background:${(m.emoji===e && !m.photo)?'rgba(102,126,234,0.45)':'var(--glass)'};border:1px solid var(--glass-border);border-radius:9px;padding:3px 5px;cursor:pointer;">${e}</button>`).join('')}
+            </div>
+          </div>
+          <div class="modal-btns" style="flex-direction:column;gap:6px;margin-top:10px;">
+            <button class="confirm" onclick="document.getElementById('editPhoto').click()">📷 اختيار صورة</button>
+            <button class="cancel" onclick="peClear()">مسح الصورة</button>
+          </div>
+          <input type="file" id="editPhoto" accept="image/*" style="display:none" onchange="pickMemberPhoto(this)">
+          <div class="modal-btns" style="margin-top:8px;">
+            <button class="confirm" onclick="saveEdit()">حفظ ✅</button>
             <button class="cancel" onclick="closeModal()">إلغاء</button>
           </div>
         </div>
@@ -2580,6 +3141,16 @@ function showModal(type, memberId) {
     `;
   }
   document.getElementById('modalContainer').innerHTML = html;
+  if (type === 'edit') {
+    pendingMemberPhoto = null;
+    pendingMemberEmoji = null;
+    pe.bound = false;
+    peBind();
+    document.querySelectorAll('#emojiRow .emoji-pick:not(.photo-pick)').forEach(b => { b.onclick = () => pePickEmoji(b); });
+    document.querySelectorAll('#emojiRow .photo-pick').forEach(b => { b.onclick = () => peLoad(_photoGallery[Number(b.dataset.pidx)]); });
+    const mm = D.members.find(x => x.id === memberId);
+    if (mm && mm.photo) peLoad(mm.photo);
+  }
   setTimeout(() => { const inp = document.querySelector('.modal-box input:not([type=hidden])'); if(inp) inp.focus(); }, 100);
 }
 
@@ -2598,11 +3169,215 @@ function addMember() {
   toast(`✅ تمت إضافة ${name} بقيمة ${amount} ${D.settings.currency}`, 'success');
 }
 
+let pendingMemberPhoto = null;
+let pendingMemberEmoji = null;
+let _photoGallery = [];
+
+// ===== محرّر صورة العضو: قص + تحريك + لف يمين وشمال + تكبير =====
+const PE_BOX = 170;
+let pe = { img:null, scale:1, base:1, x:0, y:0, rot:0, drag:false, lx:0, ly:0, bound:false };
+
+function peCanvas() { return document.getElementById('photoCanvas'); }
+
+function peFit() {
+  if (!pe.img) return;
+  const w = pe.img.naturalWidth || pe.img.width;
+  const h = pe.img.naturalHeight || pe.img.height;
+  const swap = (Math.abs(pe.rot) % 180) !== 0;
+  const rw = swap ? h : w;
+  const rh = swap ? w : h;
+  pe.base = Math.max(PE_BOX / rw, PE_BOX / rh);
+  pe.scale = pe.base;
+  pe.x = 0; pe.y = 0;
+}
+
+function peClamp() {
+  if (!pe.img) return;
+  const w = pe.img.naturalWidth || pe.img.width;
+  const h = pe.img.naturalHeight || pe.img.height;
+  const swap = (Math.abs(pe.rot) % 180) !== 0;
+  const dw = (swap ? h : w) * pe.scale;
+  const dh = (swap ? w : h) * pe.scale;
+  const mx = Math.max(0, (dw - PE_BOX) / 2);
+  const my = Math.max(0, (dh - PE_BOX) / 2);
+  pe.x = Math.min(mx, Math.max(-mx, pe.x));
+  pe.y = Math.min(my, Math.max(-my, pe.y));
+}
+
+function peDrawTo(ctx, size) {
+  const k = size / PE_BOX;
+  ctx.save();
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#242447';
+  ctx.fillRect(0, 0, size, size);
+  if (pe.img) {
+    ctx.translate(size / 2 + pe.x * k, size / 2 + pe.y * k);
+    ctx.rotate(pe.rot * Math.PI / 180);
+    ctx.scale(pe.scale * k, pe.scale * k);
+    ctx.drawImage(pe.img, -pe.img.naturalWidth / 2, -pe.img.naturalHeight / 2);
+  }
+  ctx.restore();
+}
+
+function peDraw() {
+  const c = peCanvas();
+  if (!c) return;
+  peClamp();
+  peDrawTo(c.getContext('2d'), PE_BOX);
+}
+
+function peLoad(src) {
+  if (!src) { peClear(); return; }
+  const img = new Image();
+  img.onload = function () {
+    pendingMemberEmoji = null;
+    peHideEmojiPreview();
+    pe.img = img; pe.rot = 0; pe.x = 0; pe.y = 0; pe.scale = 1;
+    peFit();
+    const empty = document.getElementById('photoEmpty');
+    const tools = document.getElementById('photoTools');
+    const hint = document.getElementById('photoHint');
+    if (empty) empty.style.display = 'none';
+    if (tools) tools.style.display = 'flex';
+    if (hint) hint.style.display = 'block';
+    peDraw();
+  };
+  img.onerror = function () { toast('⚠️ الصورة مش اتقريت، جرّب صورة تانية', 'error'); };
+  img.src = src;
+}
+
+function peClear() {
+  pe.img = null; pe.rot = 0; pe.x = 0; pe.y = 0;
+  pendingMemberPhoto = '';
+  pendingMemberEmoji = null;
+  peHideEmojiPreview();
+  const c = peCanvas();
+  if (c) { c.getContext('2d').clearRect(0, 0, PE_BOX, PE_BOX); }
+  const empty = document.getElementById('photoEmpty');
+  const tools = document.getElementById('photoTools');
+  const hint = document.getElementById('photoHint');
+  if (empty) empty.style.display = 'flex';
+  if (tools) tools.style.display = 'none';
+  if (hint) hint.style.display = 'none';
+}
+
+function pePickEmoji(el) {
+  const e = el.dataset.emoji;
+  pendingMemberEmoji = e;
+  pendingMemberPhoto = '';
+  pe.img = null;
+  const cv = peCanvas();
+  if (cv) cv.getContext('2d').clearRect(0, 0, PE_BOX, PE_BOX);
+  const pv = document.getElementById('emojiPreview');
+  if (pv) { pv.textContent = e; pv.style.display = 'flex'; }
+  const empty = document.getElementById('photoEmpty');
+  const tools = document.getElementById('photoTools');
+  const hint = document.getElementById('photoHint');
+  if (empty) empty.style.display = 'none';
+  if (tools) tools.style.display = 'none';
+  if (hint) hint.style.display = 'none';
+  document.querySelectorAll('#emojiRow .emoji-pick').forEach(b => {
+    b.style.background = (b.dataset.emoji === e) ? 'rgba(102,126,234,0.45)' : 'var(--glass)';
+  });
+}
+
+function peHideEmojiPreview() {
+  const pv = document.getElementById('emojiPreview');
+  if (pv) { pv.style.display = 'none'; pv.textContent = ''; }
+  document.querySelectorAll('#emojiRow .emoji-pick').forEach(b => { b.style.background = 'var(--glass)'; });
+}
+
+function peRotate(d) {
+  if (!pe.img) return;
+  pe.rot += d;
+  peFit();
+  peDraw();
+}
+
+function peZoom(f) {
+  if (!pe.img) return;
+  pe.scale = Math.min(pe.base * 5, Math.max(pe.base, pe.scale * f));
+  peDraw();
+}
+
+function peBind() {
+  const wrap = document.getElementById('photoEditorWrap');
+  if (!wrap || pe.bound) return;
+  pe.bound = true;
+  const pos = e => {
+    const t = e.touches ? e.touches[0] : e;
+    return { x: t.clientX, y: t.clientY };
+  };
+  const down = e => {
+    if (!pe.img) return;
+    pe.drag = true;
+    const p = pos(e); pe.lx = p.x; pe.ly = p.y;
+    e.preventDefault();
+  };
+  const move = e => {
+    if (!pe.drag || !pe.img) return;
+    const p = pos(e);
+    pe.x += (p.x - pe.lx);
+    pe.y += (p.y - pe.ly);
+    pe.lx = p.x; pe.ly = p.y;
+    peDraw();
+    e.preventDefault();
+  };
+  const up = () => { pe.drag = false; };
+  wrap.addEventListener('touchstart', down, { passive: false });
+  wrap.addEventListener('touchmove', move, { passive: false });
+  wrap.addEventListener('touchend', up);
+  wrap.addEventListener('mousedown', down);
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', up);
+}
+
+function pickMemberPhoto(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => peLoad(r.result);
+  r.readAsDataURL(f);
+}
+
+function peExport(size) {
+  try {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    peDrawTo(c.getContext('2d'), size);
+    const d = c.toDataURL('image/jpeg', 0.82);
+    if (!d || d.length < 100) return null;
+    return d;
+  } catch (e) {
+    console.error('photo export failed', e);
+    return null;
+  }
+}
+
 function saveEdit() {
   const id = document.getElementById('editId').value;
   const m = D.members.find(x => x.id === id);
-  if (!m) return;
-  m.name = document.getElementById('editName').value.trim();
+  if (!m) { closeModal(); return; }
+  const nameInp = document.getElementById('editName');
+  if (nameInp && currentRole === 'admin') {
+    const nv = nameInp.value.trim();
+    if (!nv) { toast('⚠️ الاسم ما ينفعش يبقى فاضي', 'error'); return; }
+    m.name = nv;
+  }
+  if (pendingMemberEmoji) {
+    m.emoji = pendingMemberEmoji;
+    m.photo = '';
+  } else if (pe.img) {
+    const _ph = peExport(320);
+    if (!_ph) { toast('⚠️ مش قادر أحفظ الصورة دي، جرّب صورة تانية', 'error'); return; }
+    m.photo = _ph;
+    m.photoAt = Date.now();
+    m.emoji = '';
+  } else if (pendingMemberPhoto === '') {
+    m.photo = '';
+  }
+  pendingMemberPhoto = null; pendingMemberEmoji = null;
+  pe.img = null; pe.rot = 0; pe.x = 0; pe.y = 0; pe.bound = false;
   save(); closeModal(); renderAll();
   toast('✅ تم حفظ التعديل', 'success');
 }
@@ -2629,16 +3404,6 @@ function cancelPayment(id) {
   toast(`↩️ تم إلغاء سداد ${m.name}`, 'info');
 }
 
-function saveEdit() {
-  const id = document.getElementById('editId').value;
-  const m = D.members.find(x => x.id === id);
-  if (!m) return;
-  m.name = document.getElementById('editName').value.trim();
-  m.amount = parseFloat(document.getElementById('editAmount').value) || D.settings.defaultAmount;
-  save(); closeModal(); renderAll();
-  toast('✅ تم حفظ التعديلات', 'success');
-}
-
 function removeMember(id) {
   const m = D.members.find(x => x.id === id);
   if (!m || !confirm(`حذف "${m.name}" من الصندوق؟`)) return;
@@ -2649,13 +3414,20 @@ function removeMember(id) {
 }
 
 // Vodafone Cash Payment & Notification
+function openExternal(url) {
+  if (!url) return;
+  try {
+    if (window.AndroidBridge && window.AndroidBridge.openUrl) { window.AndroidBridge.openUrl(url); return; }
+  } catch (e) { }
+  try {
+    const w = window.open(url, '_blank');
+    if (!w) window.location.href = url;
+  } catch (e) { window.location.href = url; }
+}
+
 function payViaVodafoneCash(memberId) {
   const link = (D.settings && D.settings.vfLink) || VF_CASH_LINK;
-  try {
-    window.open(link, '_blank');
-  } catch (e) {
-    window.location.href = link;
-  }
+  openExternal(link);
   if (memberId) {
     sendPendingPayment(memberId);
   }
@@ -2705,19 +3477,107 @@ function confirmReset() {
   toast('🗑️ تم مسح جميع البيانات', 'error');
 }
 
+const SHARE_APP_URL = 'https://marko730.github.io/sandouq-el3ela/index.html?cloud=https%3A%2F%2Fsandouq-el3ela-default-rtdb.firebaseio.com&room=family_main';
+
+function shareApp() {
+  const msg = 'صندوق العيلة — رابط البرنامج:\n' + SHARE_APP_URL;
+  try {
+    if (window.AndroidBridge && AndroidBridge.shareApk) {
+      if (AndroidBridge.shareApk('sandouq-el3ela-v' + APP_VERSION + '.apk') === true) return;
+    }
+  } catch (e) {}
+  try {
+    if (window.AndroidBridge && AndroidBridge.shareText) { AndroidBridge.shareText(msg); return; }
+  } catch (e) {}
+  try {
+    if (navigator.share) { navigator.share({ title: 'صندوق العيلة', text: msg, url: SHARE_APP_URL }).catch(function(){}); return; }
+  } catch (e) {}
+  try { navigator.clipboard.writeText(SHARE_APP_URL); } catch (e) {}
+  toast('📋 تم نسخ رابط البرنامج', 'success');
+}
+
 function copyVfNumber() {
   const n = D.settings.vfNumber;
   if (n) { navigator.clipboard?.writeText(n); toast('📋 تم نسخ الرقم', 'info'); }
 }
 
 // ===================== TABS =====================
-function switchTab(t) {
-  ['members','chart','history','settings'].forEach(x => {
-    document.getElementById('content-'+x).style.display = x===t ? '' : 'none';
-    document.getElementById('tab-'+x).className = 'tab-btn' + (x===t ? ' active' : '');
-  });
-  if (t === 'chart') renderChart();
+const DRAWER_TITLES = { settings:'⚙️ الإعدادات', history:'📋 السجل', chart:'📊 الإحصائيات' };
+let _drawerTab = null;
+let _pendingTab = null;
+let _contentHome = null;
+
+function contentHome() {
+  if (!_contentHome) _contentHome = document.getElementById('content-members').parentNode;
+  return _contentHome;
 }
+
+function _parkDrawerContent() {
+  if (!_drawerTab) return;
+  const box = document.getElementById('content-' + _drawerTab);
+  if (box) { box.style.display = 'none'; contentHome().appendChild(box); }
+  _drawerTab = null;
+}
+
+function switchTab(t) {
+  if (t === 'members') { closeDrawer(); return; }
+
+  if ((t === 'settings' || t === 'history') && currentRole !== 'admin') {
+    _pendingTab = t;
+    showPinModal();
+    return;
+  }
+
+  if (_drawerTab && _drawerTab !== t) _parkDrawerContent();
+
+  if (t === 'chart') renderChart();
+
+  const box = document.getElementById('content-' + t);
+  if (!box) return;
+
+  document.getElementById('drawerTitle').textContent = DRAWER_TITLES[t] || '';
+  const body = document.getElementById('drawerBody');
+  body.innerHTML = '';
+  body.appendChild(box);
+  box.style.display = '';
+  body.scrollTop = 0;
+  _drawerTab = t;
+
+  const gear = document.getElementById('btnSettingsGear');
+  if (gear) gear.classList.toggle('on', t === 'settings');
+  document.getElementById('drawerBackdrop').classList.add('on');
+  document.getElementById('sideDrawer').classList.add('open');
+  document.getElementById('sideDrawer').setAttribute('aria-hidden', 'false');
+
+  ['members','chart','history','settings'].forEach(x => {
+    const tb = document.getElementById('tab-' + x);
+    if (tb) tb.className = 'tab-btn' + (x === t ? ' active' : '');
+  });
+}
+
+function closeDrawer() {
+  const d = document.getElementById('sideDrawer');
+  const b = document.getElementById('drawerBackdrop');
+  if (d) { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+  if (b) b.classList.remove('on');
+  const gear = document.getElementById('btnSettingsGear');
+  if (gear) gear.classList.remove('on');
+  _parkDrawerContent();
+  ['members','chart','history','settings'].forEach(x => {
+    const tb = document.getElementById('tab-' + x);
+    if (tb) tb.className = 'tab-btn' + (x === 'members' ? ' active' : '');
+  });
+}
+
+// زر الرجوع في التليفون: يقفل اللوحة أو النافذة، وإلا يرجع للصفحة الرئيسية
+window.__handleBack = function () {
+  const d = document.getElementById('sideDrawer');
+  if (d && d.classList.contains('open')) { closeDrawer(); return 'handled'; }
+  const mc = document.getElementById('modalContainer');
+  if (mc && mc.innerHTML.trim() !== '') { closeModal(); return 'handled'; }
+  if (_drawerTab) { closeDrawer(); return 'handled'; }
+  return 'exit';
+};
 
 // ===================== EXPORT / IMPORT =====================
 function exportData() {
@@ -2901,16 +3761,7 @@ initRealtimeSync();
 
 // ===================== PWA =====================
 // Register Service Worker
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js?v=16')
-      .then(reg => {
-        reg.update();
-        console.log('SW registered:', reg.scope);
-      })
-      .catch(err => console.log('SW registration failed:', err));
-  });
-}
+/* service worker disabled in app build */
 
 // Install Prompt
 let deferredPrompt = null;
