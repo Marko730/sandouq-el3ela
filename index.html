@@ -394,17 +394,32 @@
       color: var(--text-main);
     }
 
-    /* ===== STATS GRID ===== */
+    /* ===== STATS GRID (شريط بيتحرك بالعرض) ===== */
     .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 10px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      padding-inline: 2px;
     }
-
-    @media (max-width: 768px) {
-      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid::-webkit-scrollbar { display: none; height: 0; }
+    .stats-grid .stat-card {
+      flex: 0 0 auto;
+      width: 148px;
+      min-width: 148px;
+      scroll-snap-align: start;
+      padding: 12px 10px;
     }
+    .stats-grid .stat-card .stat-icon { font-size: 20px; }
+    .stats-grid .stat-card .stat-value { font-size: 15px; margin-top: 2px; }
+    .stats-grid .stat-card .stat-label { font-size: 11px; margin-top: 2px; }
 
     .stat-card {
       background: var(--bg-card);
@@ -762,9 +777,11 @@
       background: linear-gradient(135deg, rgba(255,192,72,0.08), rgba(255,107,107,0.05));
       border: 1px solid rgba(255,192,72,0.2);
       border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 10px 8px 6px;
+      margin-bottom: 10px;
+      overflow: hidden;
     }
+    .pending-section .members-strip { padding: 0 2px 6px; }
 
     .pending-title {
       font-size: 14px;
@@ -893,6 +910,65 @@
     }
 
     /* ===== HISTORY ===== */
+    /* ===== لوحة السجل ===== */
+    .hist-head { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+    .hist-head-title { font-size: 12.5px; font-weight: 900; color: var(--text-bright); }
+    .hist-head-btns { margin-inline-start: auto; display: flex; gap: 6px; }
+    .hist-clear {
+      border: 1px solid var(--glass-border); background: var(--glass);
+      color: var(--text-main); font-family: inherit; font-size: 10.5px; font-weight: 800;
+      padding: 5px 10px; border-radius: 20px; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hist-clear.danger { border-color: rgba(255,107,107,.45); color: #ff9a9a; background: rgba(255,107,107,.08); }
+    .hist-clear:active { transform: scale(.95); }
+    .hist-wrap { padding: 10px; }
+    .hist-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+    .hist-stat {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 13px; padding: 9px 4px; text-align: center;
+    }
+    .hist-stat b { display: block; font-size: 14px; font-weight: 900; color: var(--text-bright); }
+    .hist-stat span { font-size: 9.5px; color: var(--text-muted); }
+    .hist-stat.ok b { color: #4ade80; }
+    .hist-stat.warn b { color: #ffc048; }
+    .hist-filters { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+    .hist-chip {
+      border: 1px solid var(--glass-border); background: var(--glass);
+      color: var(--text-main); font-family: inherit; font-size: 11.5px; font-weight: 700;
+      padding: 6px 11px; border-radius: 20px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .hist-chip i { font-style: normal; font-size: 10px; color: var(--text-muted); }
+    .hist-chip.active { background: linear-gradient(135deg, var(--grad-1), var(--grad-2)); color: #fff; border-color: transparent; }
+    .hist-chip.active i { color: rgba(255,255,255,.85); }
+    .hist-day { margin-bottom: 12px; }
+    .hist-day-head {
+      font-size: 11px; font-weight: 800; color: var(--text-muted);
+      margin: 0 4px 6px; padding-inline-start: 2px;
+    }
+    .hist-row {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 10px 11px; margin-bottom: 6px;
+    }
+    .hist-ico {
+      width: 32px; height: 32px; border-radius: 10px; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center; font-size: 15px;
+      background: rgba(255,255,255,.07);
+    }
+    .hist-ico.ok { background: rgba(74,222,128,.13); }
+    .hist-ico.warn { background: rgba(255,192,72,.14); }
+    .hist-ico.bad { background: rgba(255,107,107,.14); }
+    .hist-main { flex: 1 1 auto; min-width: 0; }
+    .hist-title { font-size: 12.5px; font-weight: 800; color: var(--text-bright); }
+    .hist-meta { font-size: 10px; color: var(--text-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .hist-meta b { color: var(--accent); font-size: 11px; }
+    .hist-month { opacity: .8; }
+    .hist-time { font-size: 10px; color: var(--text-muted); flex: 0 0 auto; }
+    .hist-more { text-align: center; font-size: 10px; color: var(--text-muted); padding: 6px 0 2px; }
+
     .history-item {
       display: flex;
       align-items: center;
@@ -954,7 +1030,12 @@
       cursor: pointer; text-align: right;
       -webkit-tap-highlight-color: transparent;
     }
-    .set-sec-head .sec-ico { font-size: 15px; }
+    .set-sec-head .sec-ico {
+      width: 28px; height: 28px; border-radius: 9px; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.07); font-size: 14px;
+    }
+    .set-sec.open { background: rgba(255,255,255,.055); border-color: rgba(255,192,72,.28); }
     .set-sec-head .chev {
       margin-inline-start: auto;
       font-size: 11px; color: var(--text-muted);
@@ -1581,6 +1662,96 @@
       box-shadow: 0 6px 20px rgba(255,192,72,0.35);
     }
 
+    /* ===== لوحة الإعدادات: الهوية والملخص ===== */
+    .set-hero {
+      background: linear-gradient(135deg, rgba(102,126,234,.20), rgba(0,210,255,.08));
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 13px 13px 11px;
+      margin-bottom: 12px;
+    }
+    .set-hero-top { display: flex; align-items: center; gap: 10px; }
+    .set-hero-logo {
+      width: 42px; height: 42px; border-radius: 13px; flex: 0 0 auto;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 900; color: #16162e;
+      background: linear-gradient(135deg, #ffc048, #ff9f43);
+      box-shadow: 0 6px 16px rgba(255,192,72,.3);
+    }
+    .set-hero-title { font-size: 15px; font-weight: 900; color: var(--text-bright); }
+    .set-hero-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .set-hero-ver {
+      margin-inline-start: auto; font-size: 10px; font-weight: 800;
+      color: var(--text-muted); background: rgba(255,255,255,.07);
+      padding: 3px 9px; border-radius: 20px; white-space: nowrap;
+    }
+    .set-hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-top: 11px; }
+    .set-hero-stats > div { background: rgba(255,255,255,.05); border-radius: 12px; padding: 7px 3px; text-align: center; }
+    .set-hero-stats b { display: block; font-size: 13.5px; font-weight: 900; color: var(--text-bright); }
+    .set-hero-stats span { font-size: 9.5px; color: var(--text-muted); }
+
+    .set-ro {
+      background: rgba(255,192,72,.10);
+      border: 1px solid rgba(255,192,72,.30);
+      color: #ffd489;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.7;
+      margin-top: 12px;
+    }
+    .set-label {
+      font-size: 11px; font-weight: 800; color: var(--text-muted);
+      margin: 14px 4px 7px; letter-spacing: .2px;
+    }
+    .set-danger {
+      margin-top: 14px; padding: 12px;
+      border: 1px solid rgba(255,107,107,.32);
+      background: rgba(255,107,107,.06);
+      border-radius: 16px;
+    }
+    .set-danger .set-danger-title { font-size: 12px; font-weight: 800; color: #ff8e8e; margin-bottom: 8px; }
+    .set-danger .btn-danger { width: 100%; }
+    .set-foot { text-align: center; font-size: 10px; color: var(--text-muted); margin-top: 14px; line-height: 1.7; }
+
+    /* ===== أيقونات الأدوات داخل الإعدادات ===== */
+    .set-tools {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .set-tool {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      padding: 10px 4px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-family: inherit; font-size: 10.5px; font-weight: 700; line-height: 1.2;
+      cursor: pointer; text-align: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .set-tool .st-ico { font-size: 20px; line-height: 1; }
+    .set-tool:active { transform: scale(.95); border-color: rgba(255,192,72,.7); }
+    @media (max-width: 360px) { .set-tools { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ===== زر إضافة عضو ثابت (للمالك فقط) ===== */
+    .add-member-fab {
+      position: fixed; top: 168px; left: 12px; z-index: 150;
+      display: none; align-items: center; justify-content: center; gap: 4px;
+      height: 34px; padding: 0 12px;
+      border-radius: 11px; border: 1px solid rgba(255,192,72,0.55);
+      background: linear-gradient(135deg, #ffc048, #ff9f43);
+      color: #16162e; font-size: 12.5px; font-weight: 800;
+      font-family: inherit; cursor: pointer; line-height: 1;
+      box-shadow: 0 6px 18px rgba(255,192,72,0.35);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .add-member-fab.on { display: flex; }
+    .add-member-fab:active { transform: scale(.94); }
+
     /* ===== اللوحة الجانبية: إعدادات / السجل / إحصائيات ===== */
     #drawerBackdrop {
       position: fixed; inset: 0;
@@ -1633,13 +1804,111 @@
 
     @media print {
       .no-print { display: none !important; }
-      body { background: white; color: black; }
+      .gear-fab, .fab-share, .fab-print, .add-member-fab, #vfBanner, .month-nav, .tabs, .filter-bar, #sideDrawer, #drawerBackdrop { display: none !important; }
+      body { background: white; color: black; padding-bottom: 0 !important; }
       body::before { display: none; }
       .stat-card, .member-card, .chart-container, .progress-section {
         background: white; border: 1px solid #ddd; color: black;
       }
     }
-  </style>
+  
+  /* ===== تثبيت الشاشة وقت فتح لوحة أو نافذة ===== */
+  body.no-scroll{ overscroll-behavior: none !important; touch-action: none !important; }
+  body.no-scroll #sideDrawer, body.no-scroll #sideDrawer *,
+  body.no-scroll .modal-box, body.no-scroll .modal-box *{ touch-action: pan-y !important; }
+  #drawerBody{
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    scrollbar-gutter: stable;
+  }
+  #drawerBody::-webkit-scrollbar{ width: 0 !important; height: 0 !important; display: none !important; }
+  #sideDrawer{ contain: layout paint; }
+
+  #drawerBody, #sideDrawer, .modal-box{
+    overscroll-behavior: contain !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.no-scroll, body.no-scroll *{ -webkit-tap-highlight-color: transparent; }
+
+  /* ===== خفة وسرعة: أنيميشن أقصر ===== */
+  .stat-card, .member-card, .unified-card, .progress-section, .tabs, .month-nav,
+  .chart-container, .pending-section, .fade-up, .slide-in, .set-sec, .hist-row{
+    animation-duration: .18s !important;
+    animation-delay: 0s !important;
+  }
+  .member-card, .stat-card, .set-tool, .btn-action{ transition-duration: .15s !important; }
+
+  /* ===== تنظيم الواجهة وإلغاء الفرغات ===== */
+  .header{ padding:10px 12px 10px 60px !important; }
+  .header-tools{ height:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; overflow:visible !important; }
+  #btnImport{ display:none !important; }
+  .container{ padding:10px 12px 14px !important; }
+  .unified-card{ margin-bottom:8px !important; padding:8px 12px !important; }
+  .stats-grid{ margin-bottom:8px !important; }
+  .progress-section{ padding:12px !important; margin-bottom:8px !important; gap:12px !important; }
+  .tabs{ margin-bottom:8px !important; padding:4px !important; }
+  .month-nav{ margin-bottom:8px !important; padding:6px 10px !important; }
+  .filter-bar{ margin-bottom:8px !important; gap:6px !important; }
+  #content-members .members-strip{ gap:8px !important; }
+  #content-members .stat-card, #content-members .member-card{ margin:0 !important; }
+  .section-header{ margin:0 !important; }
+
+  /* ===== زر الدفع ثابت تحت في منتصف الشاشة ===== */
+  #vfBanner{
+    position:fixed !important;
+    left:50% !important;
+    right:auto !important;
+    top:auto !important;
+    bottom:8px !important;
+    transform:translateX(-50%) !important;
+    z-index:9999 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:0 !important;
+    width:140px !important;
+    max-width:none !important;
+    margin:0 !important;
+    padding:2px 0 2px !important;
+    background:linear-gradient(135deg,#e60000,#b30000) !important;
+    border:none !important;
+    border-radius:16px !important;
+    box-shadow:0 6px 16px rgba(200,0,0,.34) !important;
+    line-height:1 !important;
+  }
+  #vfBanner .vf-mini-btn{
+    width:100% !important;
+    background:transparent !important;
+    border:none !important;
+    box-shadow:none !important;
+    color:#fff !important;
+    font-size:12px !important;
+    font-weight:800 !important;
+    height:28px !important;
+    padding:0 !important;
+    border-radius:14px !important;
+    line-height:28px !important;
+    min-height:0 !important;
+  }
+  #vfBanner .vf-mini-btn:active{ background:rgba(0,0,0,.14) !important; }
+  #vfBanner .vf-mini-num{
+    display:block !important;
+    order:2 !important;
+    text-align:center !important;
+    color:#fff !important;
+    background:transparent !important;
+    font-size:8.5px !important;
+    font-weight:600 !important;
+    letter-spacing:.2px !important;
+    padding:0 2px !important;
+    white-space:nowrap !important;
+    line-height:1.15 !important;
+  }
+  html,body{overflow-x:hidden !important;}
+  body{padding-bottom:80px !important;}
+</style>
 </head>
 <body>
 
@@ -1699,12 +1968,6 @@
     <!-- ===== VODAFONE CASH BANNER ===== -->
     <div class="update-banner no-print" id="updateBanner" style="display:none;"></div>
 
-    <!-- ===== MONTH NAV ===== -->
-    <div class="month-nav no-print">
-      <button class="month-btn" onclick="changeMonth(-1)">→</button>
-      <select class="month-select" id="monthSelect" onchange="loadMonth()"></select>
-      <button class="month-btn" onclick="changeMonth(1)">←</button>
-    </div>
     <!-- ===== UNIFIED MONTHLY AMOUNT CARD ===== -->
     <div class="unified-card no-print" id="unifiedCard"></div>
 
@@ -1722,6 +1985,13 @@
       <button class="tab-btn" id="tab-history" onclick="switchTab('history')">📋 السجل</button>
     </div>
 
+    <!-- ===== MONTH NAV ===== -->
+    <div class="month-nav no-print">
+      <button class="month-btn" onclick="changeMonth(-1)">→</button>
+      <select class="month-select" id="monthSelect" onchange="loadMonth()"></select>
+      <button class="month-btn" onclick="changeMonth(1)">←</button>
+    </div>
+
     <!-- ===== MEMBERS CONTENT ===== -->
     <div id="content-members"></div>
 
@@ -1737,11 +2007,6 @@
 
   <!-- ===== زر الإعدادات (أقصى الشمال فوق) ===== -->
   <button id="btnSettingsGear" class="gear-fab no-print" onclick="switchTab('settings')" title="الإعدادات">⚙️</button>
-  <button id="btnShareFab" class="fab-share no-print" onclick="shareApp()" title="مشاركة البرنامج">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"></polyline></svg>
-  </button>
-  <button id="btnPrintFab" class="fab-print no-print" onclick="window.print()" title="طباعة">🖨️</button>
-  <button id="btnExportFab" class="fab-export no-print" onclick="exportData()" title="تصدير بيانات الصندوق">📤</button>
 
   <!-- ===== SIDE DRAWER ===== -->
   <div id="drawerBackdrop" onclick="closeDrawer()"></div>
@@ -1762,7 +2027,7 @@
 <script>
 // ===================== DATA =====================
 const STORAGE = 'family_fund_v2';
-const APP_VERSION = '5.9';
+const APP_VERSION = '8.8';
 const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const AVATARS = ['🧔','👩','👨','👵','👴','🧑','👦','👧','🧓','👱','👸','🤴','👳','🧕','💁','🙋'];
 const COLORS = ['#667eea','#00c9a7','#ff6b6b','#ffc048','#00d2ff','#764ba2','#f093fb','#ff9a00','#00e5a0','#36d1dc','#5b86e5','#fc5c7d'];
@@ -1830,12 +2095,12 @@ let D = ensureDataIntegrity((() => { try { const r = localStorage.getItem(STORAG
 
 // Check URL query parameters for auto-configuration from shared link
 const urlParams = new URLSearchParams(window.location.search);
-const cloudParam = (urlParams.get('cloud') || '').trim();
+const cloudParam = (urlParams.get('cloud') || 'https://sandouq-el3ela-default-rtdb.firebaseio.com').trim();
 if (cloudParam) {
   D.settings.cloudUrl = decodeURIComponent(cloudParam);
   localStorage.setItem(STORAGE, JSON.stringify(D));
 }
-const roomParam = (urlParams.get('room') || '').trim();
+const roomParam = (urlParams.get('room') || 'family_main').trim();
 if (roomParam) {
   D.settings.fundRoom = decodeURIComponent(roomParam);
   localStorage.setItem(STORAGE, JSON.stringify(D));
@@ -1886,8 +2151,21 @@ function save(skipCloud = false) {
     return;
   }
   if (!skipCloud) {
-    pushToCloud();
+    queuePush();
   }
+}
+
+var _pushTimer = null;
+function queuePush(){
+  if (_pushTimer) return;
+  _pushTimer = setTimeout(function(){
+    _pushTimer = null;
+    pushToCloud();
+  }, 220);
+}
+function flushPush(){
+  if (_pushTimer) { clearTimeout(_pushTimer); _pushTimer = null; }
+  pushToCloud();
 }
 
 function schedulePushRetry() {
@@ -2012,8 +2290,8 @@ async function pullFromCloud(silent = false) {
     updateSyncStatus('local');
     return;
   }
-  if (Date.now() - _localSaveAt < 9000) return;
-  if ((_pushPending || _dirty) && Date.now() - _localSaveAt < 45000) return;
+  if (Date.now() - _localSaveAt < 1200) return;
+  if ((_pushPending || _dirty) && Date.now() - _localSaveAt < 8000) return;
   try {
     const sep = endpoint.includes('?') ? '&' : '?';
     const cacheBusterUrl = `${endpoint}${sep}_t=${Date.now()}`;
@@ -2073,8 +2351,11 @@ function initRealtimeSync() {
   // 3. Polling fallback (every 3 seconds) for instant cross-device updates
   if (syncPollingTimer) clearInterval(syncPollingTimer);
   syncPollingTimer = setInterval(() => {
+    try{
+      if (syncEventSource && syncEventSource.readyState === 1) return; // البث اللحظي شغال
+    }catch(e){}
     pullFromCloud(true);
-  }, 2000);
+  }, 5000);
 }
 
 function measureHeaderShift() {
@@ -2402,13 +2683,22 @@ function updateTabsVisibility() {
   if (btnExportFab) btnExportFab.style.display = currentRole === 'admin' ? '' : 'none';
   // If user was on settings/history, switch to members
   const curActiveTab = document.querySelector('.tab-btn.active')?.id;
-  if (currentRole === 'user' && (curActiveTab === 'tab-settings' || curActiveTab === 'tab-history')) {
+  if (currentRole === 'user' && curActiveTab === 'tab-history') {
     switchTab('members');
   }
 }
 
 // ===================== RENDER =====================
+var _renderQueued = false;
 function renderAll() {
+  if (_renderQueued) return;
+  _renderQueued = true;
+  var run = function(){ _renderQueued = false; renderAllNow(); };
+  if (document.hidden) { run(); return; }
+  requestAnimationFrame(run);
+}
+
+function renderAllNow() {
   ensureDataIntegrity(D);
   checkUpdateBanner();
   setTimeout(measureHeaderShift, 50);
@@ -2426,6 +2716,23 @@ function renderAll() {
   renderSettings();
   updateTabsVisibility();
   updateSyncStatus(D.settings?.cloudUrl ? 'online' : 'local');
+}
+
+function settingsImport(){
+  try{ closeDrawer(); }catch(e){}
+  setTimeout(function(){ var f=document.getElementById('importFile'); if(f) f.click(); }, 220);
+}
+
+function settingsAddMember(){
+  try{ closeDrawer(); }catch(e){}
+  setTimeout(function(){ try{ showModal('add'); }catch(e){} }, 220);
+}
+
+function printPdf(){
+  try{
+    if(window.AndroidBridge && AndroidBridge.printPdf){ AndroidBridge.printPdf(); return; }
+  }catch(e){}
+  window.print();
 }
 
 function renderVfBanner() {
@@ -2457,6 +2764,11 @@ function renderStats() {
       <div class="stat-label">المُحصّل هذا الشهر</div>
     </div>
     <div class="stat-card">
+      <span class="stat-icon">🏦</span>
+      <div class="stat-value">${allTime.toLocaleString('ar-EG')} ${cur}</div>
+      <div class="stat-label">إجمالي كل الأشهر</div>
+    </div>
+    <div class="stat-card">
       <span class="stat-icon">🎯</span>
       <div class="stat-value">${totalExp.toLocaleString('ar-EG')} ${cur}</div>
       <div class="stat-label">المطلوب تحصيله</div>
@@ -2469,11 +2781,6 @@ function renderStats() {
         <span style="color:var(--text-main); font-weight:700;">${(D.members || []).length}</span>
       </div>
       <div class="stat-label">${paid.length} سددوا من إجمالي ${(D.members || []).length}</div>
-    </div>
-    <div class="stat-card">
-      <span class="stat-icon">🏦</span>
-      <div class="stat-value">${allTime.toLocaleString('ar-EG')} ${cur}</div>
-      <div class="stat-label">إجمالي كل الأشهر</div>
     </div>
   `;
 }
@@ -2529,7 +2836,21 @@ function renderMembers() {
   const pending = D.pendingPayments.filter(p => p.month === curMonth);
   let html = '';
 
-  // Pending payments section (ADMIN ONLY)
+  // رنة إشعار لو فيه طلب موافقة جديد
+  try{
+    const _sig = pending.map(p => p.memberId + ':' + p.amount).join('|');
+    if (_sig !== window.__lastPendingSig) {
+      window.__lastPendingSig = _sig;
+      if (pending.length > 0 && currentRole === 'admin') {
+        if (window.AndroidBridge && AndroidBridge.alertApproval) AndroidBridge.alertApproval(String(pending.length));
+      }
+    }
+  }catch(e){}
+
+  const _amf = document.getElementById('btnAddMemberFab');
+  if (_amf) _amf.classList.toggle('on', currentRole === 'admin');
+
+  // Pending payments section (ADMIN ONLY) — بنفس شكل كارت العضو
   if (currentRole === 'admin' && pending.length > 0) {
     html += `
       <div class="pending-section fade-up">
@@ -2537,21 +2858,24 @@ function renderMembers() {
           🔔 طلبات سداد في انتظار الموافقة
           <span class="pending-count">${pending.length}</span>
         </div>
-        <div class="members-grid">
+        <div class="members-strip">
           ${pending.map((p, i) => {
             const m = D.members.find(x => x.id === p.memberId);
             if (!m) return '';
             const mi = D.members.indexOf(m);
             return `
-              <div class="member-card slide-in" style="animation-delay:${i*0.05}s; border-color: rgba(255,192,72,0.3);">
+              <div class="member-card slide-in" style="animation-delay:${i*0.05}s">
                 <div class="member-avatar" style="background: linear-gradient(135deg, ${memberColor(mi)}, ${memberColor(mi+3)})">
-                  ${memberAvatar(mi)}
+                  ${m.photo ? `<img src="${m.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:13px;display:block">` : (m.emoji || memberAvatar(mi))}
                 </div>
                 <div class="member-info">
                   <div class="member-name">${m.name}</div>
-                  <div class="member-amount">يطلب تأكيد سداد ${p.amount.toLocaleString('ar-EG')} ${D.settings.currency}</div>
+                  <div class="member-amount">${(p.amount || 0).toLocaleString('ar-EG')} ${D.settings.currency} — طلب تأكيد سداد</div>
                 </div>
-                <div class="member-actions">
+                <div class="member-status">
+                  <span class="badge badge-pending">⏳ في الانتظار</span>
+                </div>
+                <div class="member-actions no-print">
                   <button class="btn-action approve" onclick="approvePending(${i})" title="قبول السداد">✅</button>
                   <button class="btn-action reject" onclick="rejectPending(${i})" title="رفض الطلب">❌</button>
                 </div>
@@ -2562,16 +2886,6 @@ function renderMembers() {
       </div>
     `;
   }
-
-  // Section header
-  html += `
-    <div class="section-header">
-      <div>
-        <h2 class="section-title">👥 أعضاء الصندوق</h2>
-        ${currentRole === 'user' ? '<p style="font-size:11px; color:var(--text-muted); margin-top:2px;">لوحة الاستعراض — عرض الأعضاء وحالة السداد الشهرية</p>' : ''}
-      </div>
-    </div>
-  `;
 
   // Filter Buttons (Always visible: Red for unpaid, Green for paid, and Show All)
   const paidCount = D.members.filter(m => mp[m.id]?.paid).length;
@@ -2628,7 +2942,6 @@ function renderMembers() {
     }
     html += `<div class="empty-state fade-up"><div class="icon">${emptyIcon}</div><p>${emptyMsg}</p></div>`;
     if (currentRole === 'admin') {
-      html += `<div class="members-strip"><div class="add-member-tile no-print" role="button" onclick="showModal('add')" title="إضافة عضو"><span class="add-plus">➕</span></div></div>`;
     }
   } else {
     html += '<div class="members-strip">';
@@ -2691,9 +3004,6 @@ function renderMembers() {
         </div>
       `;
     });
-    if (currentRole === 'admin') {
-      html += `<div class="add-member-tile no-print" role="button" onclick="showModal('add')" title="إضافة عضو"><span class="add-plus">➕</span></div>`;
-    }
     html += '</div>';
   }
 
@@ -2803,42 +3113,130 @@ function renderChart() {
   `;
 }
 
+function clearHistory(scope){
+  if (currentRole !== 'admin') return;
+  const isMonth = scope === 'month';
+  const msg = isMonth
+    ? 'مسح كل عمليات ' + monthLabel(curMonth) + ' من السجل؟'
+    : 'مسح السجل كله؟ العمليات هتتشال نهائي — الأعضاء والسدادات مش هتتأثر.';
+  if (!confirm(msg)) return;
+  if (!Array.isArray(D.history)) D.history = [];
+  if (isMonth) D.history = D.history.filter(h => h.month !== curMonth);
+  else D.history = [];
+  save(); renderAll();
+  toast(isMonth ? '🗑️ اتشال سجل الشهر ده' : '🗑️ اتشال السجل كله', 'success');
+}
+
+var currentHistoryFilter = 'all';
+function setHistoryFilter(f){ currentHistoryFilter = f; renderHistory(); }
+
 function renderHistory() {
   if (!Array.isArray(D.history)) D.history = [];
-  const icons = { payment:'payment', cancel_payment:'cancel', add_member:'add', remove_member:'remove', vf_pending:'vf-confirm', vf_approved:'vf-confirm', vf_rejected:'cancel' };
-  const labels = { payment:'💵 سداد', cancel_payment:'↩️ إلغاء سداد', add_member:'➕ إضافة عضو', remove_member:'🗑️ حذف عضو', vf_pending:'📱 طلب سداد', vf_approved:'✅ موافقة على سداد', vf_rejected:'❌ رفض طلب سداد' };
+  const labels = {
+    payment: 'سداد', cancel_payment: 'إلغاء سداد', add_member: 'إضافة عضو',
+    remove_member: 'حذف عضو', vf_pending: 'طلب سداد', vf_approved: 'موافقة على سداد', vf_rejected: 'رفض طلب سداد'
+  };
+  const icons = {
+    payment: '💵', cancel_payment: '↩️', add_member: '➕',
+    remove_member: '🗑️', vf_pending: '📱', vf_approved: '✅', vf_rejected: '❌'
+  };
+  const tone = {
+    payment: 'ok', vf_approved: 'ok', add_member: 'ok',
+    cancel_payment: 'warn', vf_pending: 'warn',
+    remove_member: 'bad', vf_rejected: 'bad'
+  };
   const cur = D.settings.currency;
+  const box = document.getElementById('content-history');
 
   if (D.history.length === 0) {
-    document.getElementById('content-history').innerHTML = `
-      <div class="chart-container"><div class="empty-state"><div class="icon">📋</div><p>لا توجد عمليات مسجلة بعد</p></div></div>
-    `;
+    box.innerHTML = `<div class="chart-container"><div class="empty-state"><div class="icon">📋</div><p>لا توجد عمليات مسجلة بعد</p></div></div>`;
     return;
   }
 
-  document.getElementById('content-history').innerHTML = `
-    <div class="chart-container" style="padding:0; overflow:hidden;">
-      ${D.history.slice(0,50).map(h => {
-        const d = new Date(h.date);
-        const ds = d.toLocaleDateString('ar-EG', { day:'numeric', month:'short', year:'numeric' });
-        const ts = d.toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' });
-        return `
-          <div class="history-item">
-            <div class="history-icon ${icons[h.action]||'payment'}">
-              ${(labels[h.action]||h.action).split(' ')[0]}
-            </div>
-            <div class="history-info">
-              <div class="history-action">${labels[h.action]||h.action} — ${h.member||''}</div>
-              <div class="history-meta">
-                ${h.amount ? `${h.amount.toLocaleString('ar-EG')} ${cur}` : ''}
-                ${h.note ? ` • ${h.note}` : ''}
-                • ${monthLabel(h.month)}
-              </div>
-            </div>
-            <div class="history-date">${ds}<br>${ts}</div>
-          </div>
-        `;
-      }).join('')}
+  const money = ['payment','cancel_payment','vf_pending','vf_approved','vf_rejected'];
+  const people = ['add_member','remove_member'];
+
+  const monthRows = D.history.filter(h => h.month === curMonth);
+  const gotNow = monthRows.filter(h => h.action === 'payment' || h.action === 'vf_approved')
+                          .reduce((t, h) => t + (Number(h.amount) || 0), 0);
+  const pendNow = monthRows.filter(h => h.action === 'vf_pending').length;
+
+  let rows = D.history.slice();
+  if (currentHistoryFilter === 'money') rows = rows.filter(h => money.includes(h.action));
+  else if (currentHistoryFilter === 'people') rows = rows.filter(h => people.includes(h.action));
+  rows = rows.slice(0, 80);
+
+  // تجميع باليوم
+  const groups = [];
+  const idx = {};
+  rows.forEach(h => {
+    const d = new Date(h.date);
+    const key = isNaN(d) ? '—' : d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
+    if (idx[key] === undefined) { idx[key] = groups.length; groups.push({ key, date: d, items: [] }); }
+    groups[idx[key]].items.push(h);
+  });
+
+  const dayTitle = (d) => {
+    if (!(d instanceof Date) || isNaN(d)) return 'بدون تاريخ';
+    const today = new Date(); const y = new Date(); y.setDate(today.getDate() - 1);
+    const same = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    if (same(d, today)) return 'اليوم';
+    if (same(d, y)) return 'أمس';
+    return d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  };
+
+  const chips = [
+    { k: 'all', t: 'الكل', n: D.history.length },
+    { k: 'money', t: 'فلوس', n: D.history.filter(h => money.includes(h.action)).length },
+    { k: 'people', t: 'أعضاء', n: D.history.filter(h => people.includes(h.action)).length }
+  ];
+
+  box.innerHTML = `
+    <div class="hist-wrap">
+      <div class="hist-head">
+        <div class="hist-head-title">📋 سجل العمليات</div>
+        ${currentRole === 'admin' ? `<div class="hist-head-btns">
+          <button class="hist-clear" onclick="clearHistory('month')">مسح الشهر</button>
+          <button class="hist-clear danger" onclick="clearHistory('all')">مسح الكل</button>
+        </div>` : ''}
+      </div>
+
+      <div class="hist-stats">
+        <div class="hist-stat"><b>${monthRows.length.toLocaleString('ar-EG')}</b><span>عملية الشهر</span></div>
+        <div class="hist-stat ok"><b>${gotNow.toLocaleString('ar-EG')}</b><span>محصّل (${cur})</span></div>
+        <div class="hist-stat warn"><b>${pendNow.toLocaleString('ar-EG')}</b><span>طلب سداد</span></div>
+      </div>
+
+      <div class="hist-filters">
+        ${chips.map(c => `<button class="hist-chip ${currentHistoryFilter === c.k ? 'active' : ''}" onclick="setHistoryFilter('${c.k}')">${c.t} <i>${c.n.toLocaleString('ar-EG')}</i></button>`).join('')}
+      </div>
+
+      ${rows.length === 0 ? '<div class="empty-state"><div class="icon">🔍</div><p>مفيش عمليات في القسم ده</p></div>' : ''}
+
+      ${groups.map(g => `
+        <div class="hist-day">
+          <div class="hist-day-head">${dayTitle(g.date)}</div>
+          ${g.items.map(h => {
+            const d = new Date(h.date);
+            const ts = isNaN(d) ? '' : d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            return `
+              <div class="hist-row">
+                <div class="hist-ico ${tone[h.action] || 'ok'}">${icons[h.action] || '•'}</div>
+                <div class="hist-main">
+                  <div class="hist-title">${labels[h.action] || h.action}${h.member ? ' — ' + h.member : ''}</div>
+                  <div class="hist-meta">
+                    ${h.amount ? `<b>${Number(h.amount).toLocaleString('ar-EG')} ${cur}</b>` : ''}
+                    ${h.note ? `<span>${h.note}</span>` : ''}
+                    <span class="hist-month">${monthLabel(h.month)}</span>
+                  </div>
+                </div>
+                <div class="hist-time">${ts}</div>
+              </div>`;
+          }).join('')}
+        </div>
+      `).join('')}
+
+      ${D.history.length > rows.length ? `<div class="hist-more">بيبان آخر ${rows.length.toLocaleString('ar-EG')} عملية من ${D.history.length.toLocaleString('ar-EG')}</div>` : ''}
     </div>
   `;
 }
@@ -2890,7 +3288,8 @@ function renderSettings() {
       <label class="form-label" style="color:var(--vodafone-red);">🔗 رابط محفظة فودافون كاش</label>
       <input class="form-input" id="setVfLink" placeholder="http://vf.eg/vfcash?..." value="${D.settings.vfLink||VF_CASH_LINK}" style="direction:ltr; text-align:left; font-family:monospace; font-size:12px;">
       <p class="hint-line">الرابط اللي بيفتح للعضو لما يدوس «ادفع».</p>
-    </div>`;
+    </div>
+    <button type="button" class="btn-save" style="width:100%; margin-top:4px; background:linear-gradient(135deg,#e60000,#ff3838); font-size:12.5px; padding:11px 12px;" onclick="payViaVodafoneCash()">🔗 تجربة لينك الدفع</button>`;
 
   const secBody = `
     <div class="form-group">
@@ -2929,17 +3328,74 @@ function renderSettings() {
       </div>
     </details>`;
 
+  const toolsRow = `
+    <div class="set-tools">
+      <button type="button" class="set-tool" onclick="printPdf()"><span class="st-ico">🖨️</span><span>طباعة / PDF</span></button>
+      ${currentRole === 'admin' ? `<button type="button" class="set-tool" onclick="exportData()"><span class="st-ico">📤</span><span>تصدير البيانات</span></button>` : ''}
+      <button type="button" class="set-tool" onclick="shareApp()"><span class="st-ico">🔗</span><span>مشاركة البرنامج</span></button>
+      ${currentRole === 'admin' ? `<button type="button" class="set-tool" onclick="settingsImport()"><span class="st-ico">📥</span><span>استيراد نسخة</span></button>
+      <button type="button" class="set-tool" onclick="settingsAddMember()"><span class="st-ico">➕</span><span>إضافة عضو</span></button>` : ''}
+    </div>`;
+
+  const _mp0 = (D.payments || {})[curMonth] || {};
+  const _members = (D.members || []).length;
+  const _due = (D.members || []).reduce((t, m) => t + (m.amount || D.settings.defaultAmount || 0), 0);
+  const _got = Object.values(_mp0).reduce((t, v) => t + ((v && v.paid) ? (v.amount || 0) : 0), 0);
+  const _left = Math.max(0, _due - _got);
+  const _cur = D.settings.currency || 'ج.م';
+  const _fmt = n => Number(n || 0).toLocaleString('ar-EG');
+
+  const _isAdmin = currentRole === 'admin';
   document.getElementById('content-settings').innerHTML = `
+    <div class="set-hero">
+      <div class="set-hero-top">
+        <div class="set-hero-logo">ص</div>
+        <div>
+          <div class="set-hero-title">${D.settings.fundName || 'صندوق العيلة'}</div>
+          <div class="set-hero-sub">${monthLabel(curMonth)} • ${currentRole === 'admin' ? 'وضع المدير' : 'وضع العضو'}</div>
+        </div>
+        <div class="set-hero-ver">v${APP_VERSION}</div>
+      </div>
+      <div class="set-hero-stats">
+        <div><b>${_fmt(_members)}</b><span>عضو</span></div>
+        <div><b>${_fmt(_got)}</b><span>محصّل الشهر (${_cur})</span></div>
+        <div><b>${_fmt(_left)}</b><span>متبقي (${_cur})</span></div>
+      </div>
+    </div>
+
+    ${_isAdmin ? '' : '<div class="set-ro">👁️ وضع العرض — تقدر تشوف الإعدادات بس مش تقدر تعدّل أو تمسح أو تضيف عضو. كلم المدير لو محتاج تغيير.</div>'}
+
+    <div class="set-label">أدوات سريعة</div>
+    ${toolsRow}
+
+    <div class="set-label">إعدادات الصندوق</div>
     ${sec('🏦', 'بيانات الصندوق', true, fundBody)}
     ${sec('📱', 'فودافون كاش', false, vfBody)}
     ${sec('☁️', 'المزامنة السحابية', false, cloudBody)}
-    ${sec('🔐', 'الأمان', false, secBody)}
-    <div style="display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;">
-      <button class="btn-save" onclick="saveSettings()">💾 حفظ الإعدادات</button>
-      <button class="btn-danger" onclick="confirmReset()">🗑️ مسح كل البيانات</button>
+    ${_isAdmin ? sec('🔐', 'الأمان والرمز', false, secBody) : ''}
+
+    ${_isAdmin ? `<div style="display:flex; gap:8px; margin-top:14px;">
+      <button class="btn-save" style="flex:1;" onclick="saveSettings()">💾 حفظ الإعدادات</button>
     </div>
-    <p style="text-align:center; font-size:10px; color:var(--text-muted); margin-top:14px;">صندوق العيلة — الإصدار ${APP_VERSION}</p>
+
+    <div class="set-danger">
+      <div class="set-danger-title">⚠️ منطقة الخطر</div>
+      <button class="btn-danger" onclick="confirmReset()">🗑️ مسح كل البيانات</button>
+    </div>` : ''}
+
+    <p class="set-foot">صندوق العيلة — الإصدار ${APP_VERSION}<br>البيانات محفوظة على الجهاز${D.settings.cloudUrl ? ' ومتزامنة على السحابة ☁️' : ' — فعّل المزامنة عشان تتشارك مع العيلة'}</p>
   `;
+
+  if (!_isAdmin) {
+    try{
+      document.querySelectorAll('#content-settings input, #content-settings select, #content-settings textarea').forEach(function(el){
+        el.disabled = true;
+      });
+      document.querySelectorAll('#content-settings .btn-save, #content-settings .unified-quick-btn').forEach(function(b){
+        b.style.display = 'none';
+      });
+    }catch(e){}
+  }
 }
 
 async function testFirebaseConnection() {
@@ -3137,6 +3593,7 @@ function showModal(type, memberId) {
     `;
   }
   document.getElementById('modalContainer').innerHTML = html;
+  lockScroll();
   if (type === 'edit') {
     pendingMemberPhoto = null;
     pendingMemberEmoji = null;
@@ -3153,6 +3610,8 @@ function showModal(type, memberId) {
 function closeModal(e) {
   if (e && e.target && !e.target.classList.contains('modal-overlay')) return;
   document.getElementById('modalContainer').innerHTML = '';
+  const d = document.getElementById('sideDrawer');
+  if (!d || !d.classList.contains('open')) unlockScroll();
 }
 
 function addMember() {
@@ -3388,6 +3847,7 @@ function recordPayment() {
   D.payments[curMonth][id] = { paid:true, amount, date:new Date().toISOString(), note };
   D.history.unshift({ date:new Date().toISOString(), action:'payment', member:m.name, amount, month:curMonth, note });
   save(); closeModal(); renderAll();
+  ringAlert();
   toast(`✅ تم تسجيل سداد ${m.name}`, 'success');
 }
 
@@ -3421,8 +3881,12 @@ function openExternal(url) {
   } catch (e) { window.location.href = url; }
 }
 
+function ringAlert(){
+  try{ if (window.AndroidBridge && AndroidBridge.alertApproval) AndroidBridge.alertApproval('1'); }catch(e){}
+}
+
 function payViaVodafoneCash(memberId) {
-  const link = (D.settings && D.settings.vfLink) || VF_CASH_LINK;
+  const link = ((D.settings && D.settings.vfLink) || '').trim() || VF_CASH_LINK;
   openExternal(link);
   if (memberId) {
     sendPendingPayment(memberId);
@@ -3439,6 +3903,7 @@ function sendPendingPayment(memberId) {
   D.pendingPayments.push({ memberId, month:curMonth, amount:m.amount, date:new Date().toISOString() });
   D.history.unshift({ date:new Date().toISOString(), action:'vf_pending', member:m.name, amount:m.amount, month:curMonth, note:'طلب سداد فودافون كاش' });
   save(); renderAll();
+  ringAlert();
   toast(`📱 تم إرسال طلب سداد ${m.name} — في انتظار الموافقة`, 'info');
 }
 
@@ -3451,6 +3916,7 @@ function approvePending(idx) {
   D.history.unshift({ date:new Date().toISOString(), action:'vf_approved', member:m?.name, amount:p.amount, month:curMonth, note:'تمت الموافقة على سداد فودافون كاش' });
   D.pendingPayments = D.pendingPayments.filter(x => !(x.memberId === p.memberId && x.month === curMonth));
   save(); renderAll();
+  ringAlert();
   toast(`✅ تمت الموافقة على سداد ${m?.name}`, 'success');
 }
 
@@ -3518,7 +3984,7 @@ function _parkDrawerContent() {
 function switchTab(t) {
   if (t === 'members') { closeDrawer(); return; }
 
-  if ((t === 'settings' || t === 'history') && currentRole !== 'admin') {
+  if (t === 'history' && currentRole !== 'admin') {
     _pendingTab = t;
     showPinModal();
     return;
@@ -3527,6 +3993,8 @@ function switchTab(t) {
   if (_drawerTab && _drawerTab !== t) _parkDrawerContent();
 
   if (t === 'chart') renderChart();
+  if (t === 'history') renderHistory();
+  if (t === 'settings') renderSettings();
 
   const box = document.getElementById('content-' + t);
   if (!box) return;
@@ -3543,6 +4011,7 @@ function switchTab(t) {
   if (gear) gear.classList.toggle('on', t === 'settings');
   document.getElementById('drawerBackdrop').classList.add('on');
   document.getElementById('sideDrawer').classList.add('open');
+  lockScroll();
   document.getElementById('sideDrawer').setAttribute('aria-hidden', 'false');
 
   ['members','chart','history','settings'].forEach(x => {
@@ -3550,6 +4019,75 @@ function switchTab(t) {
     if (tb) tb.className = 'tab-btn' + (x === t ? ' active' : '');
   });
 }
+
+// ===== سحب اللوحة الجانبية (اللي بتظهر من الشمال) بالصبع من اليمين للشمال =====
+(function(){
+  var d = document.getElementById('sideDrawer');
+  if (!d) return;
+  var sx=0, sy=0, dx=0, drag=false, locked=false;
+  d.addEventListener('touchstart', function(e){
+    if (!d.classList.contains('open')) return;
+    var t = e.touches[0];
+    sx = t.clientX; sy = t.clientY; dx = 0; drag = true; locked = false;
+    d.style.transition = 'none';
+  }, { passive: true });
+  d.addEventListener('touchmove', function(e){
+    if (!drag) return;
+    var t = e.touches[0];
+    var mx = t.clientX - sx, my = t.clientY - sy;
+    if (!locked) {
+      if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+      locked = true;
+      if (Math.abs(my) > Math.abs(mx)) { drag = false; d.style.transition=''; d.style.transform=''; return; }
+    }
+    if (mx > 0) mx = 0;           // الاتجاه المطلوب: من اليمين للشمال بس
+    dx = mx;
+    d.style.transform = 'translateX(' + dx + 'px)';
+  }, { passive: true });
+  function end(){
+    if (!drag) return;
+    drag = false;
+    d.style.transition = '';
+    d.style.transform = '';
+    if (dx < -60) closeDrawer();
+    dx = 0;
+  }
+  d.addEventListener('touchend', end);
+  d.addEventListener('touchcancel', end);
+})();
+
+var _lockY = 0;
+function lockScroll(){
+  try{
+    if (document.body.classList.contains('no-scroll')) return;
+    _lockY = window.scrollY || window.pageYOffset || 0;
+    document.body.classList.add('no-scroll');
+  }catch(e){}
+}
+function unlockScroll(){
+  try{
+    if (!document.body.classList.contains('no-scroll')) return;
+    document.body.classList.remove('no-scroll');
+  }catch(e){}
+}
+// منع تحريك الشاشة اللي ورا اللوحة من غير ما الصفحة تنط
+document.addEventListener('wheel', function(e){
+  try{
+    if (!document.body.classList.contains('no-scroll')) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('#sideDrawer, .modal-overlay .modal-box, #drawerBody')) return;
+    e.preventDefault();
+  }catch(err){}
+}, { passive: false });
+
+document.addEventListener('touchmove', function(e){
+  try{
+    if (!document.body.classList.contains('no-scroll')) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('#sideDrawer, .modal-overlay .modal-box, #drawerBody')) return;
+    e.preventDefault();
+  }catch(err){}
+}, { passive: false });
 
 function closeDrawer() {
   const d = document.getElementById('sideDrawer');
@@ -3559,6 +4097,7 @@ function closeDrawer() {
   const gear = document.getElementById('btnSettingsGear');
   if (gear) gear.classList.remove('on');
   _parkDrawerContent();
+  if (!document.getElementById('modalContainer').innerHTML.trim()) unlockScroll();
   ['members','chart','history','settings'].forEach(x => {
     const tb = document.getElementById('tab-' + x);
     if (tb) tb.className = 'tab-btn' + (x === 'members' ? ' active' : '');
@@ -3826,6 +4365,21 @@ window.addEventListener('appinstalled', () => {
 // Offline indicator
 window.addEventListener('online', () => toast('🌐 تم استعادة الاتصال', 'success'));
 window.addEventListener('offline', () => toast('📴 أنت غير متصل - التطبيق يعمل بدون إنترنت', 'info'));
+</script>
+
+<script>
+/* زر الدفع ثابت تحت في منتصف الشاشة فعلاً (بره الهيدر) */
+(function(){
+  function moveVf(){
+    try{
+      var vf=document.getElementById('vfBanner');
+      if(vf && vf.parentNode!==document.body){ document.body.appendChild(vf); }
+    }catch(e){}
+  }
+  document.addEventListener('DOMContentLoaded',moveVf);
+  setTimeout(moveVf,200); setTimeout(moveVf,900); setTimeout(moveVf,2000);
+  try{ new MutationObserver(moveVf).observe(document.body,{childList:true,subtree:true}); }catch(e){}
+})();
 </script>
 </body>
 </html>
